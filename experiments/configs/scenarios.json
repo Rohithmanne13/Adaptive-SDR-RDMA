@@ -1,0 +1,52 @@
+{
+  "_comment": "Network scenarios. LH follows the SDR-RDMA case study (Sec. 5.2: 400 Gbit/s, 3750 km, 25 ms RTT). DC is an ASSUMED intra-cluster InfiniBand-like setting (200 Gbit/s HDR, 5 us RTT); it is a model input, not a measurement. MET is an assumed metro link.",
+  "LH": {
+    "--bw": 400,
+    "--rtt-ms": 25,
+    "--mtu": 4096,
+    "--alpha": 2,
+    "--beta": 0.5
+  },
+  "MET": {
+    "--bw": 100,
+    "--rtt-ms": 1,
+    "--mtu": 4096,
+    "--alpha": 2,
+    "--beta": 0.5
+  },
+  "DC": {
+    "--bw": 200,
+    "--rtt-us": 5,
+    "--mtu": 4096,
+    "--alpha": 2,
+    "--beta": 0.5
+  },
+  "_cpu_comment": "CPU profiles for the CPU-in-the-loop model (bytes of data per second per core, 4 coding cores). 'paper' is DERIVED from SDR-RDMA Sec. 5.2.1 ('At 400 Gbit/s, XOR encoding can be hidden using 4 CPU cores; MDS needs twice as many'): XOR >= 50 GB/s / 4 = 12.5 GB/s/core, MDS >= 50 GB/s / 8 = 6.25 GB/s/core (decode assumed equal to encode). 'measured' is measured at experiment start with `sdrsim profile` for THIS project's implementation on the executing machine. 'none' = coding is free (the paper model's assumption).",
+  "_cpu_profiles": {
+    "paper": {
+      "--xor-enc": 12500000000.0,
+      "--xor-dec": 12500000000.0,
+      "--mds-enc": 6250000000.0,
+      "--mds-dec": 6250000000.0,
+      "--cores": 4
+    },
+    "measured": "measured at run time (median of 3 x `sdrsim profile --chunk 4096`), --cores 4",
+    "none": {},
+    "cluster": {
+      "--xor-enc": 17324600000,
+      "--xor-dec": 16871800000,
+      "--mds-enc": 142400000,
+      "--mds-dec": 144200000,
+      "--cores": 4
+    }
+  },
+  "CL": {
+    "--bw": 45.9,
+    "--rtt-us": 4.1,
+    "--mtu": 4096,
+    "--alpha": 2,
+    "--beta": 0.5
+  },
+  "_CL_comment": "CL = calibrated from MEASURED perftest LOOPBACK on the course cluster head node (master.local, mlx4_0, 31 Oct 2026): ib_write_bw 45.9 Gbit/s (1 MiB), ib_write_lat 2.75 us one-way for 4 KiB -> minus 0.71 us serialization -> ~2.04 us -> RTT ~4.1 us. Loopback through one HCA, NOT an independent endpoint; losses remain simulated.",
+  "_cpu_cluster_comment": "'cluster' = median of 3 `sdrsim profile --chunk 4096` runs on the cluster head node (Xeon E5-2630 v4, gcc 4.8.5), results/env/cluster_codec_profile.csv"
+}

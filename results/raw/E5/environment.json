@@ -1,0 +1,71 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": null,
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E5",
+  "config_file": "experiments/configs/E5_message_size.json",
+  "config": {
+    "id": "E5",
+    "title": "Effect of message size",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH",
+            "DC"
+          ],
+          "--size": [
+            "4K",
+            "16K",
+            "64K",
+            "256K",
+            "1M",
+            "4M",
+            "16M",
+            "64M",
+            "256M",
+            "1G"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            1e-05,
+            0.001
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_rto",
+            "sr_nack",
+            "xor:32:8",
+            "mds:32:8",
+            "adaptive"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "paper"
+  },
+  "runs": 1000,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:28:21 IST",
+  "finished": "2026-10-31 17:29:04 IST",
+  "wall_seconds": 43.4,
+  "failed_runs": 0
+}

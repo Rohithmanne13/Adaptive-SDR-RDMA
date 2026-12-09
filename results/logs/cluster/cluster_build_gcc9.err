@@ -1,0 +1,7 @@
+src/tools/sdrsim.c: In function 'main':
+src/tools/sdrsim.c:239:45: warning: '%s' directive output may be truncated writing up to 31 bytes into a region of size between 0 and 64 [-Wformat-truncation=]
+  239 |             snprintf(cfg, sizeof(cfg), "%s%s%s", o->strategy, adaptive ? "/" : "", adaptive ? o->ablation : "");
+      |                                             ^~
+src/tools/sdrsim.c:239:13: note: 'snprintf' output between 1 and 96 bytes into a destination of size 64
+  239 |             snprintf(cfg, sizeof(cfg), "%s%s%s", o->strategy, adaptive ? "/" : "", adaptive ? o->ablation : "");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

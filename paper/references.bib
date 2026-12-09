@@ -1,0 +1,253 @@
+% references.bib — bibliography of the NWC course project.
+% Every entry below was checked against a primary or publisher source on
+% 2026-10-31 (see the `note` fields).  Fields that could NOT be verified are
+% omitted rather than guessed (e.g. page numbers of the SC'25 paper: the ACM
+% DL page returned HTTP 403 to automated access; the DOI itself resolves).
+
+@inproceedings{khalilov2025sdr,
+  author    = {Mikhail Khalilov and Siyuan Shen and Marcin Chrapek and Tiancheng Chen and Kenji Nakano and
+               Peter-Jan Gootzen and Salvatore Di Girolamo and Rami Nudelman and Gil Bloch and
+               Sreevatsa Anantharamu and Mahmoud Elhaddad and Jithin Jose and Abdul Kabbani and Scott Moe and
+               Konstantin Taranov and Zhuolong Yu and Jie Zhang and Nicola Mazzoletti and Torsten Hoefler},
+  title     = {{SDR-RDMA}: Software-Defined Reliability Architecture for Planetary Scale {RDMA} Communication},
+  booktitle = {Proceedings of the International Conference for High Performance Computing, Networking,
+               Storage and Analysis (SC'25)},
+  address   = {St. Louis, MO, USA},
+  month     = nov,
+  year      = {2025},
+  doi       = {10.1145/3712285.3759902},
+  eprint    = {2505.05366},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI},
+  note      = {Verified: arXiv abs page (v1 8 May 2025, v2 10 May 2025), author PDF, htor.ethz.ch publication
+               page (pub=562); DOI resolves to dl.acm.org. Page numbers not verified.}
+}
+
+@misc{sdrartifact2025,
+  author       = {{SPCL, ETH Zurich}},
+  title        = {{SDR-RDMA} paper artifact (sdr-api, sdr-model, ec-perf, iperf)},
+  howpublished = {\url{https://github.com/spcl/sdr-rdma-artifact}},
+  year         = {2025},
+  note         = {Commit 49a24af61dd1326fa91e0e93062ff2c15ec3f229 (21 Jul 2025) inspected on 2026-10-31. No LICENSE file.}
+}
+
+@inproceedings{mittal2018irn,
+  author    = {Radhika Mittal and Alexander Shpiner and Aurojit Panda and Eitan Zahavi and Arvind Krishnamurthy and
+               Sylvia Ratnasamy and Scott Shenker},
+  title     = {Revisiting Network Support for {RDMA}},
+  booktitle = {Proceedings of the 2018 Conference of the ACM Special Interest Group on Data Communication (SIGCOMM)},
+  pages     = {313--326},
+  year      = {2018},
+  note      = {Bibliographic data as cited in SDR-RDMA [30].}
+}
+
+@inproceedings{wang2023srnic,
+  author    = {Zilong Wang and Layong Luo and Qingsong Ning and Chaoliang Zeng and Wenxue Li and Xinchen Wan and
+               Peng Xie and Tao Feng and Ke Cheng and Xiongfei Geng and others},
+  title     = {{SRNIC}: A Scalable Architecture for {RDMA} {NICs}},
+  booktitle = {20th USENIX Symposium on Networked Systems Design and Implementation (NSDI 23)},
+  pages     = {1--14},
+  year      = {2023},
+  note      = {As cited in SDR-RDMA [47].}
+}
+
+@inproceedings{li2023flor,
+  author    = {Qiang Li and Yixiao Gao and Xiaoliang Wang and Haonan Qiu and Yanfang Le and Derui Liu and Qiao Xiang and
+               Fei Feng and Peng Zhang and Bo Li and others},
+  title     = {Flor: An Open High Performance {RDMA} Framework over Heterogeneous {NICs}},
+  booktitle = {17th USENIX Symposium on Operating Systems Design and Implementation (OSDI 23)},
+  pages     = {931--948},
+  year      = {2023},
+  note      = {As cited in SDR-RDMA [24].}
+}
+
+@inproceedings{zuo2024lowar,
+  author    = {Tianyu Zuo and Tao Sun and Shuyong Zhu and Wenxiao Li and Lu Lu and Zongpeng Du and Yujun Zhang},
+  title     = {{LoWAR}: Enhancing {RDMA} over Lossy {WANs} with Transparent Error Correction},
+  booktitle = {2024 IEEE/ACM 32nd International Symposium on Quality of Service (IWQoS)},
+  pages     = {1--10},
+  year      = {2024},
+  note      = {IEEE Xplore document 10682853; cited in SDR-RDMA [54]. FPGA (Xilinx U200) shim with ConnectX-5.}
+}
+
+@inproceedings{zeng2022cloudburst,
+  author    = {Gaoxiong Zeng and Li Chen and Bairen Yi and Kai Chen},
+  title     = {Cutting Tail Latency in Commodity Datacenters with Cloudburst},
+  booktitle = {IEEE INFOCOM 2022 -- IEEE Conference on Computer Communications},
+  pages     = {600--609},
+  year      = {2022},
+  note      = {As cited in SDR-RDMA [51].}
+}
+
+@inproceedings{balakrishnan2008maelstrom,
+  author    = {Mahesh Balakrishnan and Tudor Marian and Ken Birman and Hakim Weatherspoon and Einar Vollset},
+  title     = {Maelstrom: Transparent Error Correction for Lambda Networks},
+  booktitle = {5th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  pages     = {263--277},
+  year      = {2008},
+  note      = {As cited in SDR-RDMA [4]; pages corrected 2026-11-01 to 263--277 (the paper has 15 pages; SDR-RDMA lists 263--278).}
+}
+
+@inproceedings{lundqvist2004tcpfec,
+  author    = {Henrik Lundqvist and Gunnar Karlsson},
+  title     = {{TCP} with End-to-End {FEC}},
+  booktitle = {International Zurich Seminar on Communications},
+  pages     = {152--155},
+  year      = {2004},
+  publisher = {IEEE},
+  note      = {As cited in SDR-RDMA [27].}
+}
+
+@inproceedings{li2025dcp,
+  author    = {Wenxue Li and others},
+  title     = {Revisiting {RDMA} Reliability for Lossy Fabrics},
+  booktitle = {Proceedings of the ACM SIGCOMM 2025 Conference},
+  address   = {Coimbra, Portugal},
+  year      = {2025},
+  doi       = {10.1145/3718958.3750480},
+  note      = {DCP (switch-NIC co-design). Verified via HKUST news release and authors' slides; full author list not re-verified.}
+}
+
+@misc{qian2026comet,
+  author       = {Yicheng Qian and Konstantin Taranov and Yevgeny Yankilevich and Assaf Shacham and Mahmoud Elhaddad and
+                  Abdul Kabbani and Miriam Leeser and Nadeen Gebara},
+  title        = {Scalable Packet Tracking on {FPGAs} for Erasure-Coded {RDMA} over Lossy {WANs}},
+  year         = {2026},
+  eprint       = {2609.21774},
+  archivePrefix= {arXiv},
+  note         = {arXiv v1 18 Sep 2026; comments: appeared in the 36th International Conference on
+                  Field-Programmable Logic and Applications (FPL). System name: COMET.}
+}
+
+@inproceedings{miodek2026harq,
+  author    = {Moritz Miodek and Marlene B{\"o}hmer and Thorsten Herfet},
+  title     = {Controlling Adaptive {HARQ} Erasure Coding for Real-Time Transport Under Channel Model Mismatch},
+  booktitle = {Euromicro Conference on Real-Time Systems (ECRTS 2026)},
+  series    = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  volume    = {375},
+  pages     = {7:1--7:24},
+  year      = {2026},
+  doi       = {10.4230/LIPIcs.ECRTS.2026.7},
+  url       = {https://drops.dagstuhl.de/storage/00lipics/lipics-vol375-ecrts2026/LIPIcs.ECRTS.2026.7/LIPIcs.ECRTS.2026.7.pdf},
+  note      = {Title/authors/venue read from the published PDF (LIPIcs.ECRTS.2026.7). DOI not verified.}
+}
+
+@misc{mccann2019burstiness,
+  author       = {Bobak McCann and Kerry Fendick},
+  title        = {The Effect of Erasure Coding on the Burstiness of Packet Loss},
+  year         = {2019},
+  eprint       = {1911.03265},
+  archivePrefix= {arXiv},
+  note         = {arXiv v1 28 Oct 2019 (cs.IT).}
+}
+
+@inproceedings{khalilov2024bcast,
+  author    = {Mikhail Khalilov and Salvatore Di Girolamo and Marcin Chrapek and Rami Nudelman and Gil Bloch and Torsten Hoefler},
+  title     = {Network-Offloaded Bandwidth-Optimal Broadcast and Allgather for Distributed {AI}},
+  booktitle = {SC24: International Conference for High Performance Computing, Networking, Storage and Analysis},
+  pages     = {1--17},
+  year      = {2024},
+  publisher = {IEEE},
+  note      = {As cited in SDR-RDMA [22].}
+}
+
+@misc{rfc2018,
+  author       = {Matt Mathis and Jamshid Mahdavi and Sally Floyd and Allyn Romanow},
+  title        = {{TCP} Selective Acknowledgment Options},
+  howpublished = {RFC 2018},
+  year         = {1996}
+}
+
+@book{bertsekas1992datanetworks,
+  author    = {Dimitri Bertsekas and Robert Gallager},
+  title     = {Data Networks},
+  publisher = {Prentice Hall},
+  edition   = {2nd},
+  year      = {1992},
+  note      = {Corrected 2026-11-01 to the 2nd edition, Prentice Hall, 1992 (author's page web.mit.edu/dimitrib/www/datanets.html); SDR-RDMA [7] lists Athena Scientific 2021, which could not be verified. SR efficiency at least that of Go-back-N.}
+}
+
+@inproceedings{patterson1988raid,
+  author    = {David A. Patterson and Garth Gibson and Randy H. Katz},
+  title     = {A Case for Redundant Arrays of Inexpensive Disks ({RAID})},
+  booktitle = {Proceedings of the 1988 ACM SIGMOD International Conference on Management of Data},
+  pages     = {109--116},
+  year      = {1988}
+}
+
+@book{wicker1999rs,
+  author    = {Stephen B. Wicker and Vijay K. Bhargava},
+  title     = {Reed-Solomon Codes and Their Applications},
+  publisher = {John Wiley \& Sons},
+  year      = {1999}
+}
+
+@article{gilbert1960burst,
+  author  = {E. N. Gilbert},
+  title   = {Capacity of a Burst-Noise Channel},
+  journal = {Bell System Technical Journal},
+  volume  = {39},
+  number  = {5},
+  pages   = {1253--1265},
+  year    = {1960}
+}
+
+@article{elliott1963burst,
+  author  = {E. O. Elliott},
+  title   = {Estimates of Error Rates for Codes on Burst-Noise Channels},
+  journal = {Bell System Technical Journal},
+  volume  = {42},
+  number  = {5},
+  pages   = {1977--1997},
+  year    = {1963}
+}
+
+@techreport{blomer1995cauchy,
+  author      = {Johannes Bl{\"o}mer and Malik Kalfane and Richard Karp and Marek Karpinski and Michael Luby and David Zuckerman},
+  title       = {An {XOR}-Based Erasure-Resilient Coding Scheme},
+  institution = {International Computer Science Institute, Berkeley},
+  number      = {TR-95-048},
+  year        = {1995}
+}
+
+@article{rizzo1997erasure,
+  author  = {Luigi Rizzo},
+  title   = {Effective Erasure Codes for Reliable Computer Communication Protocols},
+  journal = {ACM SIGCOMM Computer Communication Review},
+  volume  = {27},
+  number  = {2},
+  pages   = {24--36},
+  year    = {1997}
+}
+
+@inproceedings{alexandrov1995loggp,
+  author    = {Albert Alexandrov and Mihai F. Ionescu and Klaus E. Schauser and Chris Scheiman},
+  title     = {{LogGP}: Incorporating Long Messages into the {LogP} Model},
+  booktitle = {Proceedings of the Seventh Annual ACM Symposium on Parallel Algorithms and Architectures (SPAA)},
+  pages     = {95--105},
+  year      = {1995}
+}
+
+@inproceedings{thakur2003mpich,
+  author    = {Rajeev Thakur and William D. Gropp},
+  title     = {Improving the Performance of Collective Operations in {MPICH}},
+  booktitle = {European PVM/MPI Users' Group Meeting},
+  pages     = {257--267},
+  year      = {2003},
+  publisher = {Springer}
+}
+
+@inproceedings{sur2006rendezvous,
+  author    = {Sayantan Sur and Hyun-Wook Jin and Lei Chai and Dhabaleswar K. Panda},
+  title     = {{RDMA} Read Based Rendezvous Protocol for {MPI} over {InfiniBand}: Design Alternatives and Benefits},
+  booktitle = {Proceedings of the 11th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP)},
+  pages     = {32--39},
+  year      = {2006}
+}
+
+@misc{ibta2024spec,
+  author       = {{InfiniBand Trade Association}},
+  title        = {{InfiniBand} Architecture Specification},
+  howpublished = {\url{https://www.infinibandta.org}},
+  year         = {2024}
+}

@@ -1,0 +1,49 @@
+{
+  "id": "E13",
+  "title": "Cluster-calibrated scenario (link from measured IB loopback, CPU from measured cluster codec profile)",
+  "question": "Do the conclusions hold for the parameters measured on the course cluster?",
+  "cpu": "cluster",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "CL"
+        ],
+        "--size": [
+          "4K",
+          "64K",
+          "256K",
+          "1M",
+          "4M",
+          "16M"
+        ],
+        "--chunk": [
+          "4K",
+          "16K",
+          "64K"
+        ],
+        "--loss": [
+          0,
+          0.001,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "--burst": [
+          1,
+          8
+        ],
+        "--strategy": [
+          "sr_rto",
+          "sr_nack",
+          "xor:32:8",
+          "xor:8:2",
+          "mds:32:8",
+          "adaptive",
+          "adaptive/no_cpu"
+        ]
+      }
+    }
+  ],
+  "reps": 5
+}

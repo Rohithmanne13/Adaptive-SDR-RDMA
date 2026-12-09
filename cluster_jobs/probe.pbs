@@ -1,0 +1,8 @@
+#!/bin/bash
+#PBS -N nwc_probe
+#PBS -l nodes=1:ppn=1
+#PBS -l walltime=00:02:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024144/NWC_SDR_Adaptive_Project/cluster_jobs/probe.out
+echo "host: $(hostname)  user: $(whoami)"
+ibv_devices; ibv_devinfo | grep -E "hca_id|state|active_mtu|link_layer|rate" 

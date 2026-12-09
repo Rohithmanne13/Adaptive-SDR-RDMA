@@ -1,0 +1,34 @@
+make BUILD=build-asan OPT="-O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined" \
+        LDLIBS="-lm -fsanitize=address,undefined" test
+make[1]: Entering directory `/home/student4/BT2024144/NWC_SDR_Adaptive_Project'
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/sdr_common.c -o build-asan/obj/common/sdr_common.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/crc32.c -o build-asan/obj/common/crc32.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/rng.c -o build-asan/obj/common/rng.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/bitmap.c -o build-asan/obj/common/bitmap.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/timing.c -o build-asan/obj/common/timing.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/baseline/chunk_protocol.c -o build-asan/obj/baseline/chunk_protocol.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/retransmission/selective_repeat.c -o build-asan/obj/retransmission/selective_repeat.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/ec_layout.c -o build-asan/obj/erasure_coding/ec_layout.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/xor_ec.c -o build-asan/obj/erasure_coding/xor_ec.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/rs_ec.c -o build-asan/obj/erasure_coding/rs_ec.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/simulator/loss_model.c -o build-asan/obj/simulator/loss_model.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/simulator/netsim.c -o build-asan/obj/simulator/netsim.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/adaptive/cost_model.c -o build-asan/obj/adaptive/cost_model.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/adaptive/controller.c -o build-asan/obj/adaptive/controller.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/profiler/profiler.c -o build-asan/obj/profiler/profiler.o
+ar rcs build-asan/libsdr.a build-asan/obj/common/sdr_common.o build-asan/obj/common/crc32.o build-asan/obj/common/rng.o build-asan/obj/common/bitmap.o build-asan/obj/common/timing.o build-asan/obj/baseline/chunk_protocol.o build-asan/obj/retransmission/selective_repeat.o build-asan/obj/erasure_coding/ec_layout.o build-asan/obj/erasure_coding/xor_ec.o build-asan/obj/erasure_coding/rs_ec.o build-asan/obj/simulator/loss_model.o build-asan/obj/simulator/netsim.o build-asan/obj/adaptive/cost_model.o build-asan/obj/adaptive/controller.o build-asan/obj/profiler/profiler.o
+/opt/rh/devtoolset-9/root/usr/bin/gcc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP src/tools/sdrsim.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/sdrsim
+src/tools/sdrsim.c: In function 'main':
+src/tools/sdrsim.c:239:45: warning: '%s' directive output may be truncated writing up to 31 bytes into a region of size between 0 and 64 [-Wformat-truncation=]
+  239 |             snprintf(cfg, sizeof(cfg), "%s%s%s", o->strategy, adaptive ? "/" : "", adaptive ? o->ablation : "");
+      |                                             ^~
+src/tools/sdrsim.c:239:13: note: 'snprintf' output between 1 and 96 bytes into a destination of size 64
+  239 |             snprintf(cfg, sizeof(cfg), "%s%s%s", o->strategy, adaptive ? "/" : "", adaptive ? o->ablation : "");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rh/devtoolset-9/root/usr/libexec/gcc/x86_64-redhat-linux/9/ld: cannot find libasan_preinit.o: No such file or directory
+/opt/rh/devtoolset-9/root/usr/libexec/gcc/x86_64-redhat-linux/9/ld: cannot find -lasan
+/opt/rh/devtoolset-9/root/usr/libexec/gcc/x86_64-redhat-linux/9/ld: cannot find -lubsan
+collect2: error: ld returned 1 exit status
+make[1]: *** [build-asan/sdrsim] Error 1
+make[1]: Leaving directory `/home/student4/BT2024144/NWC_SDR_Adaptive_Project'
+make: *** [sanitize] Error 2

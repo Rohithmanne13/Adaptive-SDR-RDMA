@@ -1,0 +1,62 @@
+== start 2026-10-31T18:41:52+0530 on master.local as student4
+== [1] tests with devtoolset-9 gcc 9.3.1 (second compiler)
+unit/erasure: 7 tests, 0 failed, 4064 checks, 0 failed checks
+unit/protocol: 8 tests, 0 failed, 142 checks, 0 failed checks
+unit/common: 5 tests, 0 failed, 200125 checks, 0 failed checks
+unit/model: 8 tests, 0 failed, 234 checks, 0 failed checks
+integration/netsim: 10 tests, 0 failed, 1911 checks, 0 failed checks
+correctness/e2e_matrix: 2 tests, 0 failed, 819 checks, 0 failed checks
+== C test binaries: 6 passed, 0 failed ==
+== [2] rebuild with system gcc 4.8.5 (binary used for all experiments below)
+== C test binaries: 6 passed, 0 failed ==
+== [3] codec CPU profile (Xeon E5-2630 v4), 3 repetitions x 5 chunk sizes
+chunk_bytes,k,m,xor_enc_GBps,xor_dec_GBps,mds_enc_GBps,mds_dec_GBps,crc32_GBps
+1024,32,8,10.0662,11.7838,0.0644,0.0872,1.2086
+4096,32,8,11.2824,12.1662,0.1131,0.1442,1.2208
+16384,32,8,9.8223,11.1976,0.1201,0.1661,1.2217
+65536,32,8,9.4768,10.3520,0.1357,0.1801,1.2224
+262144,32,8,12.6200,12.6669,0.1801,0.1810,1.2227
+1024,32,8,16.1839,16.6485,0.0880,0.0872,1.2139
+4096,32,8,17.3246,16.8718,0.1424,0.1442,1.2200
+16384,32,8,15.6650,15.6342,0.1691,0.1718,1.2219
+65536,32,8,14.4523,14.3993,0.1776,0.1801,1.2224
+262144,32,8,12.6444,12.6672,0.1802,0.1814,1.2223
+1024,32,8,16.1892,16.6506,0.0880,0.0872,1.2124
+4096,32,8,17.3380,17.2242,0.1425,0.1442,1.2192
+16384,32,8,9.9157,11.3022,0.1200,0.1676,1.2211
+65536,32,8,14.3985,14.3826,0.1777,0.1802,1.2218
+262144,32,8,12.6314,12.6535,0.1803,0.1814,1.2220
+== [4] perftest LOOPBACK through the head-node HCA (NOT an independent endpoint)
+results/env/perftest_loopback_master.local_20261031_184226.txt
+== [5] quick smoke run of every experiment (1 rep, <=10 messages)
+[E1] Baseline message transfer (no recovery): 270 runs on 6 workers
+[E1] finished in 1s, failed runs: 0
+[E2] Selective retransmission performance: 540 runs on 6 workers
+[E2] finished in 1s, failed runs: 0
+[E3] XOR / MDS erasure-coding performance: 1620 runs on 6 workers
+[E3] finished in 4s, failed runs: 0
+[E4] Adaptive strategy selection vs fixed strategies: 1092 runs on 6 workers
+[E4] finished in 11s, failed runs: 0
+[E5] Effect of message size: 200 runs on 6 workers
+[E5] finished in 8s, failed runs: 0
+[E6] Effect of chunk (bitmap) size: 576 runs on 6 workers
+[E6] finished in 6s, failed runs: 0
+[E7] Effect of loss rate: 240 runs on 6 workers
+[E7] finished in 4s, failed runs: 0
+[E8] Random versus burst losses: 288 runs on 6 workers
+[E8] finished in 10s, failed runs: 0
+[E9] Adaptive parity configuration: 264 runs on 6 workers
+[E9] finished in 14s, failed runs: 0
+[E10] CPU and communication overhead (data mode: real bytes, measured CPU time): 80 runs on 6 workers
+[E10] finished in 12s, failed runs: 0
+[E11] Ablation study of the adaptive controller: 309 runs on 6 workers
+[E11] finished in 10s, failed runs: 0
+[E12] Sensitivity analysis: 388 runs on 6 workers
+[E12] finished in 12s, failed runs: 0
+[R2] Cross-validation of our simulator against the official SDR-RDMA analytical model: 75 runs on 6 workers
+[R2] finished in 7s, failed runs: 0
+== [6] E10 full (data mode, measured CPU)
+[E10] CPU and communication overhead (data mode: real bytes, measured CPU time): 400 runs on 6 workers
+[E10] finished in 113s, failed runs: 0
+[E10] codec profile written to results/raw/E10/codec_profile.csv
+== done 2026-10-31T18:46:44+0530

@@ -1,0 +1,43 @@
+{
+  "id": "E1",
+  "title": "Baseline message transfer (no recovery)",
+  "question": "How often does an unprotected transfer fail, and what is its loss-free completion time?",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH",
+          "DC"
+        ],
+        "--size": [
+          "4K",
+          "64K",
+          "256K",
+          "1M",
+          "4M"
+        ],
+        "--chunk": [
+          "4K",
+          "16K",
+          "64K"
+        ],
+        "--loss": [
+          0,
+          0.001,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "--burst": [
+          1,
+          8
+        ],
+        "--strategy": [
+          "none"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

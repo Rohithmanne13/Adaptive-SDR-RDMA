@@ -1,0 +1,82 @@
+{
+  "hostname": "master.local",
+  "platform": "Linux-3.10.0-693.el7.x86_64-x86_64-with-centos-7.4.1708-Core",
+  "python": "3.6.8",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz",
+  "logical_cpus": 20,
+  "gcc": "gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)",
+  "sdrsim_sha256": "8ec9a9751bd94b618e834d3d9c5cd5dce7dcdd07a14b8960fffd54a5ec689c97",
+  "cpu_profile_measured": {
+    "--xor-enc": 17138000000.000002,
+    "--xor-dec": 16893700000.0,
+    "--mds-enc": 142100000.0,
+    "--mds-dec": 144000000.0,
+    "--cores": 4
+  },
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E10",
+  "config_file": "experiments/configs/E10_overhead.json",
+  "config": {
+    "id": "E10",
+    "title": "CPU and communication overhead (data mode: real bytes, measured CPU time)",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "64K",
+            "1M",
+            "4M",
+            "16M"
+          ],
+          "--chunk": [
+            "4K",
+            "64K"
+          ],
+          "--loss": [
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_nack",
+            "xor:32:8",
+            "xor:8:2",
+            "mds:32:8",
+            "mds:16:4"
+          ],
+          "--data": [
+            true
+          ]
+        }
+      }
+    ],
+    "profile_chunks": [
+      "1K",
+      "4K",
+      "16K",
+      "64K",
+      "256K"
+    ],
+    "reps": 5,
+    "trials_cap": 30,
+    "cpu": "measured"
+  },
+  "runs": 400,
+  "jobs": 6,
+  "quick": false,
+  "started": "2026-10-31 18:44:25 IST",
+  "finished": "2026-10-31 18:46:18 IST",
+  "wall_seconds": 113.5,
+  "failed_runs": 0
+}

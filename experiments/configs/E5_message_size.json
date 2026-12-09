@@ -1,0 +1,45 @@
+{
+  "id": "E5",
+  "title": "Effect of message size",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH",
+          "DC"
+        ],
+        "--size": [
+          "4K",
+          "16K",
+          "64K",
+          "256K",
+          "1M",
+          "4M",
+          "16M",
+          "64M",
+          "256M",
+          "1G"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          1e-05,
+          0.001
+        ],
+        "--burst": [
+          1
+        ],
+        "--strategy": [
+          "sr_rto",
+          "sr_nack",
+          "xor:32:8",
+          "mds:32:8",
+          "adaptive"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

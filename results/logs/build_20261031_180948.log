@@ -1,0 +1,23 @@
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/common/sdr_common.c -o build/obj/common/sdr_common.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/common/crc32.c -o build/obj/common/crc32.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/common/rng.c -o build/obj/common/rng.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/common/bitmap.c -o build/obj/common/bitmap.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/common/timing.c -o build/obj/common/timing.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/baseline/chunk_protocol.c -o build/obj/baseline/chunk_protocol.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/retransmission/selective_repeat.c -o build/obj/retransmission/selective_repeat.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/erasure_coding/ec_layout.c -o build/obj/erasure_coding/ec_layout.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/erasure_coding/xor_ec.c -o build/obj/erasure_coding/xor_ec.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/erasure_coding/rs_ec.c -o build/obj/erasure_coding/rs_ec.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/simulator/loss_model.c -o build/obj/simulator/loss_model.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/simulator/netsim.c -o build/obj/simulator/netsim.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/adaptive/cost_model.c -o build/obj/adaptive/cost_model.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/adaptive/controller.c -o build/obj/adaptive/controller.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -c src/profiler/profiler.c -o build/obj/profiler/profiler.o
+ar rcs build/libsdr.a build/obj/common/sdr_common.o build/obj/common/crc32.o build/obj/common/rng.o build/obj/common/bitmap.o build/obj/common/timing.o build/obj/baseline/chunk_protocol.o build/obj/retransmission/selective_repeat.o build/obj/erasure_coding/ec_layout.o build/obj/erasure_coding/xor_ec.o build/obj/erasure_coding/rs_ec.o build/obj/simulator/loss_model.o build/obj/simulator/netsim.o build/obj/adaptive/cost_model.o build/obj/adaptive/controller.o build/obj/profiler/profiler.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP src/tools/sdrsim.c build/libsdr.a -lm -o build/sdrsim
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/unit/test_erasure.c build/libsdr.a -lm -o build/tests/unit/test_erasure
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/unit/test_model.c build/libsdr.a -lm -o build/tests/unit/test_model
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/unit/test_protocol.c build/libsdr.a -lm -o build/tests/unit/test_protocol
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/integration/test_netsim.c build/libsdr.a -lm -o build/tests/integration/test_netsim
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/correctness/test_e2e_matrix.c build/libsdr.a -lm -o build/tests/correctness/test_e2e_matrix
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O2 -g -MMD -MP -Itests tests/unit/test_common.c build/libsdr.a -lm -o build/tests/unit/test_common

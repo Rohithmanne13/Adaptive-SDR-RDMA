@@ -1,0 +1,54 @@
+where,paper_text,recomputed,source,in_tex,matches
+abstract,In 182 simulated,182,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+abstract,"93.4\,\% of cases",93.41,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+abstract,geo-mean 0.999,0.9992,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+abstract,up to 9.9\x\ faster than the worst,9.869,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results (1),"in 65.4\,\% of cases",65.38,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results (1),geo-mean 0.999 (worst 1.22\x),"0.9992, 1.22","results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results (1),"MDS(32,8), averages 1.098",1.098,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results weak spots,"trails MDS(32,8) by up to 1.22\x",1.22,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results weak spots,up to 1.16\x\ slower for small DC messages,1.163,"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results weak spots,"at 5--10\,\% loss",n/a (fact),"results/processed/E4_adaptive_vs_fixed.csv, E4_summary.csv",True,True
+results (5),"by a median of 73\,\%",73.23,results/processed/E3_summary.csv,True,True
+table 1,"minimal NACK ($-$73\,\% resent bytes)",73.23,results/processed/E3_summary.csv,True,True
+results (5),"slower in 12\,\% of configurations",11.98,results/processed/E3_summary.csv,True,True
+results (3),0.90--1.005 (size),"0.9, 1.005",results/processed/E5_adaptive_vs_fixed.csv,True,True
+results (3),0.96--1.03 (chunk),"0.96, 1.034",results/processed/E6_adaptive_vs_fixed.csv,True,True
+results (3),0.74--1.02 (loss rate),"0.74, 1.015",results/processed/E7_adaptive_vs_fixed.csv,True,True
+results (4) / abstract,burst-blind variant is up to 1.73\x,1.729,results/processed/E8_adaptive_vs_fixed.csv,True,True
+results (4),"within 5\,\% in 94\,\% of 36 configs","94.44, 36",results/processed/E8_adaptive_vs_fixed.csv,True,True
+results (4),"up to 15\,\% better than every fixed code",15.18,results/processed/E8_adaptive_vs_fixed.csv,True,True
+results (2),"within 0--3\,\% of the best","0, 2.965",results/processed/E9_adaptive_vs_fixed.csv,True,True
+results (2),up to 2.54\x\ (E9),2.537,results/processed/E9_adaptive_vs_fixed.csv,True,True
+results (2),2.55\x\ (E11),2.547,results/processed/E11_summary.csv,True,True
+results (3),size-blind ablation is up to 1.10\x,1.1,results/processed/E11_summary.csv,True,True
+results (5) / abstract,up to 2.5\x\ (E11),2.503,results/processed/E11_summary.csv,True,True
+results (4),"every fixed strategy by 6.5--13\,\%","6.492, 13.1",results/processed/E11_summary.csv,True,True
+results (4),"costs at most 3.9\,\%",3.853,results/processed/E11_summary.csv,True,True
+results robustness,0.92--1.04 for RTT,"0.9197, 1.043",results/processed/E12_adaptive_vs_fixed.csv,True,True
+results robustness,0.94--1.00 for,"0.9389, 1",results/processed/E12_adaptive_vs_fixed.csv,True,True
+results (5),13.5\x\ (E12),13.49,results/processed/E12_adaptive_vs_fixed.csv,True,True
+results robustness,selects SR-NACK in all 162 configurations,n/a (fact),results/processed/E13_adaptive_vs_fixed.csv,True,True
+results robustness,"IB loopback (45.9\,Gbit/s)",45.92,results/env/perftest_loopback_master.local_*.txt,True,True
+results (5),"takes $\approx$188\,ms",188.2,results/processed/E10_summary.csv,True,True
+results (5),"$\approx$11\,ms for XOR",10.57,results/processed/E10_summary.csv,True,True
+results (5),"all 12\,000 real-byte transfers verified","1.2e+04, 100",results/processed/E10_summary.csv,True,True
+results robustness,adaptive/EC 1.6--2.2\x\ faster than SR-NACK,"1.561, 2.157",results/processed/S1_ring_allreduce_model.csv,True,True
+results reproduction,six of nine,"6, 9",results/processed/R1_paper_claims_check.csv,True,True
+results reproduction,With the authors' unmodified model run on the testbed,n/a (fact),"results/logs/cluster/R1_official_cluster.log, results/processed/R1_official_paper_claims_check.csv",True,True
+results reproduction,speed-up 6.59\x,6.59,results/processed/R1_paper_claims_check.csv,True,True
+results reproduction,"0.62\,\% (SR)",0.621,results/processed/R2_model_validation.csv,True,True
+results reproduction,"0.01\,\% (XOR)",0.006007,results/processed/R2_model_validation.csv,True,True
+results reproduction,"$\approx$0\,\% (MDS)",0.002512,results/processed/R2_model_validation.csv,True,True
+methodology,"35\,780 runs",3.578e+04,results/raw/*/manifest.jsonl,True,True
+methodology,"9.16\,M messages",9.158,results/raw/*/manifest.jsonl,True,True
+methodology,all 40 tests,40,tests/*/test_*.c,True,True
+methodology,"also on the testbed, gcc 4.8.5/9.3.1",n/a (fact),"results/logs/cluster/cluster_tests_gcc48.log, _gcc9.log",True,True
+methodology,ASan/UBSan clean,n/a (fact),results/logs/tests_asan_*.log,True,True
+design,48-byte chunk headers,n/a (fact),src/baseline/chunk_protocol.h,True,True
+design,forgetting factor $\lambda=0.9$,n/a (fact),src/adaptive/controller.c,True,True
+abstract / design,"30 XOR/MDS$(k,m)$ codes",n/a (fact),"src/adaptive/controller.c (K={8,16,32,64}, M={1,2,4,8}, M*2<=K, XOR+MDS)",True,True
+table 1,Argmin of predicted completion over 31 candidates,n/a (fact),src/adaptive/controller.c (1 SR + 30 EC),True,True
+methodology,"long-haul (LH) 400\,Gbit/s, 25\,ms RTT",n/a (fact),experiments/configs/scenarios.json,True,True
+methodology,"datacenter (DC) 200\,Gbit/s, 5\,$\mu$s",n/a (fact),experiments/configs/scenarios.json,True,True
+introduction,up to 5\x\ and 12\x,n/a (fact),SDR-RDMA paper (paper/paper_summary.md),True,True

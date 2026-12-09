@@ -1,0 +1,184 @@
+Environment report — generated 2026-10-31T17:42:57+05:30 by scripts/environment_check.sh
+Project: Adaptive and Performance-Aware Software-Defined Reliability for RDMA (NWC course project)
+
+==================== OS / kernel ====================
+# ESTABLISHES : distribution, kernel version, whether this is a VM/WSL
+# CANNOT TELL : nothing about the network fabric
+$ uname -a
+Linux RohithPC 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+$ systemd-detect-virt
+wsl
+
+==================== CPU ====================
+# ESTABLISHES : CPU model, cores, NUMA layout, SIMD flags (AVX2/AVX-512 matter for XOR/MDS coding speed)
+# CANNOT TELL : achievable coding throughput (use: build/sdrsim profile)
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  24
+On-line CPU(s) list:                     0-23
+Vendor ID:                               GenuineIntel
+Model name:                              13th Gen Intel(R) Core(TM) i7-13700HX
+CPU family:                              6
+Model:                                   191
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                4608.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               576 KiB (12 instances)
+L1i cache:                               384 KiB (12 instances)
+L2 cache:                                15 MiB (12 instances)
+L3 cache:                                30 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-23
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+$ nproc
+24
+
+==================== Memory ====================
+# ESTABLISHES : installed and free memory, hugepages
+# CANNOT TELL : memory bandwidth
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.3Gi       4.6Gi       4.0Mi       668Mi       5.1Gi
+Swap:          2.0Gi       0.0Ki       2.0Gi
+$ grep -i huge /proc/meminfo
+AnonHugePages:     96256 kB
+ShmemHugePages:        0 kB
+FileHugePages:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+
+==================== Compilers / Python ====================
+# ESTABLISHES : toolchain needed to build this project (gcc/clang, make, python3 + numpy/pandas/matplotlib)
+# CANNOT TELL : -
+$ gcc --version
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+$ clang --version
+  [not available: 'clang' not found]
+$ make --version
+GNU Make 4.3
+$ python3 --version
+Python 3.10.12
+$ python3 -c 'import numpy, pandas, matplotlib, scipy; print("numpy", numpy.__version__, "pandas", pandas.__version__)'
+numpy 1.26.4 pandas 2.3.3
+
+==================== MPI implementation ====================
+# ESTABLISHES : which MPI (MVAPICH2 / Open MPI / Intel MPI) is installed
+# CANNOT TELL : whether it was built with InfiniBand/UCX support (check ompi_info / mpiname -a)
+$ mpicc --version
+  [not available: 'mpicc' not found]
+$ mpirun --version
+  [not available: 'mpirun' not found]
+$ mpiname -a
+  [not available: 'mpiname' not found]
+$ ompi_info --parsable
+  [not available: 'ompi_info' not found]
+$ ucx_info -v
+  [not available: 'ucx_info' not found]
+
+==================== RDMA user-space packages ====================
+# ESTABLISHES : presence of rdma-core / libibverbs / perftest
+# CANNOT TELL : that the kernel driver is loaded or a port is up
+$ dpkg -l | grep -Ei 'rdma-core|ibverbs|perftest|mlnx|ofed'
+ii  ibverbs-providers:amd64              39.0-1                                  amd64        User space provider drivers for libibverbs
+ii  libibverbs-dev:amd64                 39.0-1                                  amd64        Development files for the libibverbs library
+ii  libibverbs1:amd64                    39.0-1                                  amd64        Library for direct userspace use of RDMA (InfiniBand/iWARP)
+ii  rdma-core                            39.0-1                                  amd64        RDMA core userspace infrastructure and documentation
+$ rpm -qa | grep -Ei 'rdma-core|ibverbs|perftest|mlnx|ofed'
+  [not available: 'rpm' not found]
+$ ofed_info -s
+  [not available: 'ofed_info' not found]
+
+==================== InfiniBand devices ====================
+# ESTABLISHES : HCAs visible to user space (device names, GUIDs)
+# CANNOT TELL : link state or speed (see ibv_devinfo / ibstat)
+$ ibv_devices
+  [not available: 'ibv_devices' not found]
+$ ls -l /dev/infiniband/
+ls: cannot access '/dev/infiniband/': No such file or directory
+# ESTABLISHES : /dev/infiniband/uverbs* permissions decide whether an ordinary user can open the HCA
+# CANNOT TELL : -
+
+==================== Ports / link state ====================
+# ESTABLISHES : port state (ACTIVE/DOWN), physical state, LID, rate (e.g. 200 Gb/sec HDR), MTU
+# CANNOT TELL : the remote side or the switch topology
+$ ibv_devinfo -v
+  [not available: 'ibv_devinfo' not found]
+$ ibstat
+  [not available: 'ibstat' not found]
+$ ibstatus
+  [not available: 'ibstatus' not found]
+$ rdma link show
+Failed to open NETLINK_RDMA socket
+
+==================== Fabric (needs switch connectivity and often root) ====================
+# ESTABLISHES : other nodes/switches reachable through the subnet
+# CANNOT TELL : anything if the port is not connected; may require privileges
+$ ibhosts
+  [not available: 'ibhosts' not found]
+$ ibswitches
+  [not available: 'ibswitches' not found]
+$ iblinkinfo
+  [not available: 'iblinkinfo' not found]
+$ sminfo
+  [not available: 'sminfo' not found]
+
+==================== RDMA benchmarking utilities (perftest) ====================
+# ESTABLISHES : whether ib_write_bw / ib_write_lat / ib_send_bw exist for calibration
+# CANNOT TELL : performance: they must be RUN (see scripts/cluster_rdma_microbench.sh)
+  ib_write_bw: not found
+  ib_write_lat: not found
+  ib_read_bw: not found
+  ib_send_bw: not found
+  ib_send_lat: not found
+
+==================== Scheduler ====================
+# ESTABLISHES : batch system used to obtain the node (SLURM/PBS)
+# CANNOT TELL : -
+$ sinfo
+  [not available: 'sinfo' not found]
+$ squeue -u rohith
+  [not available: 'squeue' not found]
+$ qstat
+  [not available: 'qstat' not found]
+SLURM_JOB_ID=<none>  SLURM_NODELIST=<none>
+
+==================== NVIDIA BlueField / DPA (expected: NOT available) ====================
+# ESTABLISHES : presence of BlueField DPUs or DOCA/FlexIO SDK
+# CANNOT TELL : -
+$ lspci | grep -i -E 'mellanox|nvidia|bluefield'
+$ ls /opt/mellanox/doca
+ls: cannot access '/opt/mellanox/doca': No such file or directory
+
+==================== Independent-endpoint assessment ====================
+ACTIVE InfiniBand ports on this node: 0
+Nodes available to this project (confirmed by the student): 1
+CONCLUSION: no second, independent RDMA endpoint (no second node). Real long-haul or multi-node
+reliability experiments are NOT possible; use the software simulator (build/sdrsim) and label all
+network times as virtual and all losses as simulated. Local perftest loopback numbers may be used only
+as calibration of the local HCA path (scripts/cluster_rdma_microbench.sh).

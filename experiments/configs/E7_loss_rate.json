@@ -1,0 +1,81 @@
+{
+  "id": "E7",
+  "title": "Effect of loss rate",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          0,
+          1e-07,
+          1e-06,
+          1e-05,
+          3e-05,
+          0.0001,
+          0.0003,
+          0.001,
+          0.003,
+          0.01,
+          0.03,
+          0.1
+        ],
+        "--burst": [
+          1
+        ],
+        "--strategy": [
+          "sr_rto",
+          "sr_nack",
+          "xor:32:8",
+          "xor:8:2",
+          "mds:32:8",
+          "adaptive"
+        ]
+      }
+    },
+    {
+      "grid": {
+        "scenario": [
+          "DC",
+          "MET"
+        ],
+        "--size": [
+          "1M",
+          "16M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          0,
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1
+        ],
+        "--burst": [
+          1
+        ],
+        "--strategy": [
+          "sr_rto",
+          "sr_nack",
+          "xor:32:8",
+          "xor:8:2",
+          "mds:32:8",
+          "adaptive"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

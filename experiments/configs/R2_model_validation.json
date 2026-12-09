@@ -1,0 +1,46 @@
+{
+  "id": "R2",
+  "title": "Cross-validation of our simulator against the official SDR-RDMA analytical model",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "128K",
+          "1M",
+          "16M",
+          "128M",
+          "1G"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          1e-06,
+          1e-05,
+          0.0001,
+          0.001,
+          0.01
+        ],
+        "--burst": [
+          1
+        ],
+        "--strategy": [
+          "sr_rto",
+          "xor:32:8",
+          "mds:32:8"
+        ],
+        "--fallback": [
+          "rto"
+        ],
+        "--request": [
+          "paper"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "none"
+}

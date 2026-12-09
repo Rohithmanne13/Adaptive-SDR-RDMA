@@ -1,0 +1,9 @@
+/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/make_figures.py:370: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot(data, labels=order, showmeans=True)
+/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/make_figures.py:370: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot(data, labels=order, showmeans=True)
+/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/make_figures.py:370: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot(data, labels=order, showmeans=True)
+figures made: E1_baseline, E2, E3, E3_minimal_nack, E4_heat_LH_1, E4_heat_LH_8, E4_heat_DC_1, E4_heat_DC_8, E4_dist, E4_summary, E4_selection, E5, E6, E7, E8, E9, E10, E10_profile, E11_b0, E11_b1, E11_cpumeas, E12, E12_cpu, S1, E8_selection
+PENDING (no processed data yet): none
+wrote /mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/results/tables/results_tables.xlsx (19 sheets with data)

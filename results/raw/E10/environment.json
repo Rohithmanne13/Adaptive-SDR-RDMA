@@ -1,0 +1,82 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": {
+    "--xor-enc": 3154500000.0,
+    "--xor-dec": 3007700000.0,
+    "--mds-enc": 108000000.0,
+    "--mds-dec": 106900000.0,
+    "--cores": 4
+  },
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E10",
+  "config_file": "experiments/configs/E10_overhead.json",
+  "config": {
+    "id": "E10",
+    "title": "CPU and communication overhead (data mode: real bytes, measured CPU time)",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "64K",
+            "1M",
+            "4M",
+            "16M"
+          ],
+          "--chunk": [
+            "4K",
+            "64K"
+          ],
+          "--loss": [
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_nack",
+            "xor:32:8",
+            "xor:8:2",
+            "mds:32:8",
+            "mds:16:4"
+          ],
+          "--data": [
+            true
+          ]
+        }
+      }
+    ],
+    "profile_chunks": [
+      "1K",
+      "4K",
+      "16K",
+      "64K",
+      "256K"
+    ],
+    "reps": 5,
+    "trials_cap": 30,
+    "cpu": "measured"
+  },
+  "runs": 400,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:35:32 IST",
+  "finished": "2026-10-31 17:36:37 IST",
+  "wall_seconds": 64.7,
+  "failed_runs": 0
+}

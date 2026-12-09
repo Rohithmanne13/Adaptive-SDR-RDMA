@@ -1,0 +1,25 @@
+make BUILD=build-asan OPT="-O1 -fno-omit-frame-pointer -fsanitize=address " \
+        LDLIBS="-lm -fsanitize=address" test
+make[1]: Entering directory `/home/student4/BT2024144/NWC_SDR_Adaptive_Project'
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/common/sdr_common.c -o build-asan/obj/common/sdr_common.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/common/crc32.c -o build-asan/obj/common/crc32.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/common/rng.c -o build-asan/obj/common/rng.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/common/bitmap.c -o build-asan/obj/common/bitmap.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/common/timing.c -o build-asan/obj/common/timing.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/baseline/chunk_protocol.c -o build-asan/obj/baseline/chunk_protocol.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/retransmission/selective_repeat.c -o build-asan/obj/retransmission/selective_repeat.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/erasure_coding/ec_layout.c -o build-asan/obj/erasure_coding/ec_layout.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/erasure_coding/xor_ec.c -o build-asan/obj/erasure_coding/xor_ec.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/erasure_coding/rs_ec.c -o build-asan/obj/erasure_coding/rs_ec.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/simulator/loss_model.c -o build-asan/obj/simulator/loss_model.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/simulator/netsim.c -o build-asan/obj/simulator/netsim.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/adaptive/cost_model.c -o build-asan/obj/adaptive/cost_model.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/adaptive/controller.c -o build-asan/obj/adaptive/controller.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP -c src/profiler/profiler.c -o build-asan/obj/profiler/profiler.o
+ar rcs build-asan/libsdr.a build-asan/obj/common/sdr_common.o build-asan/obj/common/crc32.o build-asan/obj/common/rng.o build-asan/obj/common/bitmap.o build-asan/obj/common/timing.o build-asan/obj/baseline/chunk_protocol.o build-asan/obj/retransmission/selective_repeat.o build-asan/obj/erasure_coding/ec_layout.o build-asan/obj/erasure_coding/xor_ec.o build-asan/obj/erasure_coding/rs_ec.o build-asan/obj/simulator/loss_model.o build-asan/obj/simulator/netsim.o build-asan/obj/adaptive/cost_model.o build-asan/obj/adaptive/controller.o build-asan/obj/profiler/profiler.o
+cc  -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address  -g -MMD -MP src/tools/sdrsim.c build-asan/libsdr.a -lm -fsanitize=address -o build-asan/sdrsim
+/usr/bin/ld: cannot find /usr/lib64/libasan.so.0.0.0
+collect2: error: ld returned 1 exit status
+make[1]: *** [build-asan/sdrsim] Error 1
+make[1]: Leaving directory `/home/student4/BT2024144/NWC_SDR_Adaptive_Project'
+make: *** [sanitize] Error 2

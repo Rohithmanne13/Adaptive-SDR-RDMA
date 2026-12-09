@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the SDR-RDMA paper it builds on."
+title: "Adaptive and Performance-Aware Software-Defined Reliability for RDMA Communication (NWC course project)"
+type: software
+authors:
+  - family-names: "Manne"
+    given-names: "Rohith Sai"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+keywords: [RDMA, InfiniBand, reliability, selective repeat, erasure coding, adaptive, HPC]
+references:
+  - type: conference-paper
+    title: "SDR-RDMA: Software-Defined Reliability Architecture for Planetary Scale RDMA Communication"
+    authors:
+      - {family-names: Khalilov, given-names: Mikhail}
+      - {family-names: Shen, given-names: Siyuan}
+      - {family-names: Chrapek, given-names: Marcin}
+      - {family-names: Chen, given-names: Tiancheng}
+      - {family-names: Nakano, given-names: Kenji}
+      - {family-names: Gootzen, given-names: Peter-Jan}
+      - {family-names: Di Girolamo, given-names: Salvatore}
+      - {family-names: Nudelman, given-names: Rami}
+      - {family-names: Bloch, given-names: Gil}
+      - {family-names: Anantharamu, given-names: Sreevatsa}
+      - {family-names: Elhaddad, given-names: Mahmoud}
+      - {family-names: Jose, given-names: Jithin}
+      - {family-names: Kabbani, given-names: Abdul}
+      - {family-names: Moe, given-names: Scott}
+      - {family-names: Taranov, given-names: Konstantin}
+      - {family-names: Yu, given-names: Zhuolong}
+      - {family-names: Zhang, given-names: Jie}
+      - {family-names: Mazzoletti, given-names: Nicola}
+      - {family-names: Hoefler, given-names: Torsten}
+    collection-title: "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC'25)"
+    year: 2025
+    doi: "10.1145/3712285.3759902"

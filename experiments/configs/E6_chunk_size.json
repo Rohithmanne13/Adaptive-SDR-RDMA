@@ -1,0 +1,43 @@
+{
+  "id": "E6",
+  "title": "Effect of chunk (bitmap) size",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH",
+          "DC"
+        ],
+        "--size": [
+          "1M",
+          "16M",
+          "128M"
+        ],
+        "--chunk": [
+          "4K",
+          "8K",
+          "16K",
+          "32K",
+          "64K",
+          "256K"
+        ],
+        "--loss": [
+          0.0001,
+          0.001
+        ],
+        "--burst": [
+          1,
+          8
+        ],
+        "--strategy": [
+          "sr_nack",
+          "xor:32:8",
+          "mds:32:8",
+          "adaptive"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

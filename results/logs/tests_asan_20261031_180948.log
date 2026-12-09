@@ -1,0 +1,90 @@
+make BUILD=build-asan OPT="-O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined" \
+        LDLIBS="-lm -fsanitize=address,undefined" test
+make[1]: Entering directory '/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project'
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/sdr_common.c -o build-asan/obj/common/sdr_common.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/crc32.c -o build-asan/obj/common/crc32.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/rng.c -o build-asan/obj/common/rng.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/bitmap.c -o build-asan/obj/common/bitmap.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/common/timing.c -o build-asan/obj/common/timing.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/baseline/chunk_protocol.c -o build-asan/obj/baseline/chunk_protocol.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/retransmission/selective_repeat.c -o build-asan/obj/retransmission/selective_repeat.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/ec_layout.c -o build-asan/obj/erasure_coding/ec_layout.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/xor_ec.c -o build-asan/obj/erasure_coding/xor_ec.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/erasure_coding/rs_ec.c -o build-asan/obj/erasure_coding/rs_ec.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/simulator/loss_model.c -o build-asan/obj/simulator/loss_model.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/simulator/netsim.c -o build-asan/obj/simulator/netsim.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/adaptive/cost_model.c -o build-asan/obj/adaptive/cost_model.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/adaptive/controller.c -o build-asan/obj/adaptive/controller.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -c src/profiler/profiler.c -o build-asan/obj/profiler/profiler.o
+ar rcs build-asan/libsdr.a build-asan/obj/common/sdr_common.o build-asan/obj/common/crc32.o build-asan/obj/common/rng.o build-asan/obj/common/bitmap.o build-asan/obj/common/timing.o build-asan/obj/baseline/chunk_protocol.o build-asan/obj/retransmission/selective_repeat.o build-asan/obj/erasure_coding/ec_layout.o build-asan/obj/erasure_coding/xor_ec.o build-asan/obj/erasure_coding/rs_ec.o build-asan/obj/simulator/loss_model.o build-asan/obj/simulator/netsim.o build-asan/obj/adaptive/cost_model.o build-asan/obj/adaptive/controller.o build-asan/obj/profiler/profiler.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP src/tools/sdrsim.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/sdrsim
+src/tools/sdrsim.c: In function ‘main’:
+src/tools/sdrsim.c:239:45: warning: ‘%s’ directive output may be truncated writing up to 31 bytes into a region of size between 0 and 64 [-Wformat-truncation=]
+  239 |             snprintf(cfg, sizeof(cfg), "%s%s%s", o->strategy, adaptive ? "/" : "", adaptive ? o->ablation : "");
+      |                                             ^~
+In file included from /usr/include/stdio.h:894,
+                 from src/tools/sdrsim.c:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:10: note: ‘__builtin___snprintf_chk’ output between 1 and 96 bytes into a destination of size 64
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/unit/test_common.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/unit/test_common
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/unit/test_erasure.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/unit/test_erasure
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/unit/test_model.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/unit/test_model
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/unit/test_protocol.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/unit/test_protocol
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/integration/test_netsim.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/integration/test_netsim
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Wshadow -Wno-unused-parameter -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -g -MMD -MP -Itests tests/correctness/test_e2e_matrix.c build-asan/libsdr.a -lm -fsanitize=address,undefined -o build-asan/tests/correctness/test_e2e_matrix
+  [ OK ] crc32_known_vector
+  [ OK ] crc32_incremental_equals_oneshot
+  [ OK ] rng_deterministic_and_uniform
+  [ OK ] bitmap_set_test_count_duplicates
+  [ OK ] bitmap_missing_detection
+unit/common: 5 tests, 0 failed, 200125 checks, 0 failed checks
+  [ OK ] xor_brief_example_A5_B7_C9
+  [ OK ] xor_every_single_missing_chunk
+  [ OK ] xor_one_loss_per_group_limitation
+  [ OK ] gf256_field_properties
+  [ OK ] rs_recovers_every_pattern_up_to_m
+  [ OK ] rs_large_k32_m8
+  [ OK ] layout_and_min_request
+unit/erasure: 7 tests, 0 failed, 4064 checks, 0 failed checks
+  [ OK ] bernoulli_rate
+  [ OK ] gilbert_rate_and_burst_length
+  [ OK ] sub_fail_dp_matches_brute_force
+  [ OK ] sub_fail_matches_paper_appendix_b_iid
+  [ OK ] pgf_and_rmax
+  [ OK ] chunk_level_params_from_packet_model
+  [ OK ] estimator_converges
+    aware=sr_nack blind=xor_8_4
+  [ OK ] adaptive_decisions_are_sane
+unit/model: 8 tests, 0 failed, 234 checks, 0 failed checks
+  [ OK ] header_roundtrip_and_corruption
+  [ OK ] geometry
+  [ OK ] reassembly_any_order_with_duplicates
+  [ OK ] integrity_and_invalid_metadata_rejected
+  [ OK ] message_crc_catches_bad_reconstruction
+  [ OK ] receive_table_multiple_ids_and_stale
+  [ OK ] sack_encoding
+  [ OK ] selective_repeat_resends_only_missing
+unit/protocol: 8 tests, 0 failed, 142 checks, 0 failed checks
+  [ OK ] cpu_in_the_loop_delays_parity_and_decode
+  [ OK ] burst_correlation_decays_with_idle_time
+  [ OK ] lossless_timing_is_exact
+  [ OK ] all_strategies_deliver_under_loss
+  [ OK ] corruption_is_detected_and_repaired
+  [ OK ] no_recovery_fails_under_loss
+  [ OK ] duplicates_handled_paper_mode
+  [ OK ] minimal_request_sends_less
+  [ OK ] large_message_16MiB_data_mode
+    SR-RTO sim mean 73.4369 ms vs model 73.2379 ms (rel. diff 0.27%)
+  [ OK ] simulation_agrees_with_model_iid
+integration/netsim: 10 tests, 0 failed, 1911 checks, 0 failed checks
+    810/810 configurations delivered and verified
+  [ OK ] matrix_from_project_brief
+  [ OK ] edge_cases
+correctness/e2e_matrix: 2 tests, 0 failed, 819 checks, 0 failed checks
+== C test binaries: 6 passed, 0 failed ==
+make[1]: Leaving directory '/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project'

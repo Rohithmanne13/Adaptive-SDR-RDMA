@@ -1,0 +1,72 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": null,
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "R2",
+  "config_file": "experiments/configs/R2_model_validation.json",
+  "config": {
+    "id": "R2",
+    "title": "Cross-validation of our simulator against the official SDR-RDMA analytical model",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "128K",
+            "1M",
+            "16M",
+            "128M",
+            "1G"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            1e-06,
+            1e-05,
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_rto",
+            "xor:32:8",
+            "mds:32:8"
+          ],
+          "--fallback": [
+            "rto"
+          ],
+          "--request": [
+            "paper"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "none"
+  },
+  "runs": 375,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:23:20 IST",
+  "finished": "2026-10-31 17:23:52 IST",
+  "wall_seconds": 32.3,
+  "failed_runs": 0
+}

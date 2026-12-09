@@ -1,0 +1,71 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": null,
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E8",
+  "config_file": "experiments/configs/E8_loss_pattern.json",
+  "config": {
+    "id": "E8",
+    "title": "Random versus burst losses",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "4M",
+            "128M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "--strategy": [
+            "sr_rto",
+            "sr_nack",
+            "xor:32:8",
+            "xor:8:2",
+            "mds:32:8",
+            "xor:64:8",
+            "adaptive",
+            "adaptive/no_pattern"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "paper"
+  },
+  "runs": 1440,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:31:55 IST",
+  "finished": "2026-10-31 17:33:32 IST",
+  "wall_seconds": 96.7,
+  "failed_runs": 0
+}

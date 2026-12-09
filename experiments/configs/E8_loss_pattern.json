@@ -1,0 +1,45 @@
+{
+  "id": "E8",
+  "title": "Random versus burst losses",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "4M",
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          0.0001,
+          0.001,
+          0.01
+        ],
+        "--burst": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "--strategy": [
+          "sr_rto",
+          "sr_nack",
+          "xor:32:8",
+          "xor:8:2",
+          "mds:32:8",
+          "xor:64:8",
+          "adaptive",
+          "adaptive/no_pattern"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

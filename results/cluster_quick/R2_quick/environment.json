@@ -1,0 +1,78 @@
+{
+  "hostname": "master.local",
+  "platform": "Linux-3.10.0-693.el7.x86_64-x86_64-with-centos-7.4.1708-Core",
+  "python": "3.6.8",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz",
+  "logical_cpus": 20,
+  "gcc": "gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)",
+  "sdrsim_sha256": "8ec9a9751bd94b618e834d3d9c5cd5dce7dcdd07a14b8960fffd54a5ec689c97",
+  "cpu_profile_measured": {
+    "--xor-enc": 10965200000.0,
+    "--xor-dec": 12318300000.0,
+    "--mds-enc": 101300000.0,
+    "--mds-dec": 143200000.0,
+    "--cores": 4
+  },
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "R2",
+  "config_file": "experiments/configs/R2_model_validation.json",
+  "config": {
+    "id": "R2",
+    "title": "Cross-validation of our simulator against the official SDR-RDMA analytical model",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "128K",
+            "1M",
+            "16M",
+            "128M",
+            "1G"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            1e-06,
+            1e-05,
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_rto",
+            "xor:32:8",
+            "mds:32:8"
+          ],
+          "--fallback": [
+            "rto"
+          ],
+          "--request": [
+            "paper"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "none"
+  },
+  "runs": 75,
+  "jobs": 6,
+  "quick": true,
+  "started": "2026-10-31 18:44:14 IST",
+  "finished": "2026-10-31 18:44:22 IST",
+  "wall_seconds": 7.3,
+  "failed_runs": 0
+}

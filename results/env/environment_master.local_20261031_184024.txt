@@ -1,0 +1,290 @@
+Environment report — generated 2026-10-31T18:40:24+0530 by scripts/environment_check.sh
+Project: Adaptive and Performance-Aware Software-Defined Reliability for RDMA (NWC course project)
+
+==================== OS / kernel ====================
+# ESTABLISHES : distribution, kernel version, whether this is a VM/WSL
+# CANNOT TELL : nothing about the network fabric
+$ uname -a
+Linux master.local 3.10.0-693.el7.x86_64 #1 SMP Tue Aug 22 21:09:27 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+$ cat /etc/os-release
+NAME="CentOS Linux"
+VERSION="7 (Core)"
+ID="centos"
+ID_LIKE="rhel fedora"
+VERSION_ID="7"
+PRETTY_NAME="CentOS Linux 7 (Core)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:centos:centos:7"
+$ systemd-detect-virt
+none
+
+==================== CPU ====================
+# ESTABLISHES : CPU model, cores, NUMA layout, SIMD flags (AVX2/AVX-512 matter for XOR/MDS coding speed)
+# CANNOT TELL : achievable coding throughput (use: build/sdrsim profile)
+$ lscpu
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                20
+On-line CPU(s) list:   0-19
+Thread(s) per core:    1
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 79
+Model name:            Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+Stepping:              1
+CPU MHz:               1205.445
+CPU max MHz:           3100.0000
+CPU min MHz:           1200.0000
+BogoMIPS:              4389.84
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              256K
+L3 cache:              25600K
+NUMA node0 CPU(s):     0-9
+NUMA node1 CPU(s):     10-19
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts
+$ nproc
+20
+
+==================== Memory ====================
+# ESTABLISHES : installed and free memory, hugepages
+# CANNOT TELL : memory bandwidth
+$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:           220G        4.4G        532M        628M        215G        213G
+Swap:           63G        2.6G         61G
+$ grep -i huge /proc/meminfo
+AnonHugePages:     61440 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+
+==================== Compilers / Python ====================
+# ESTABLISHES : toolchain needed to build this project (gcc/clang, make, python3 + numpy/pandas/matplotlib)
+# CANNOT TELL : -
+$ gcc --version
+gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)
+$ clang --version
+  [not available: 'clang' not found]
+$ make --version
+GNU Make 3.82
+$ python3 --version
+Python 3.6.8
+$ python3 -c 'import numpy, pandas, matplotlib, scipy; print("numpy", numpy.__version__, "pandas", pandas.__version__)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pandas'
+
+==================== MPI implementation ====================
+# ESTABLISHES : which MPI (MVAPICH2 / Open MPI / Intel MPI) is installed
+# CANNOT TELL : whether it was built with InfiniBand/UCX support (check ompi_info / mpiname -a)
+$ mpicc --version
+gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)
+Copyright (C) 2015 Free Software Foundation, Inc.
+$ mpirun --version
+Intel(R) MPI Library for Linux* OS, Version 2018 Update 2 Build 20180125 (id: 18157)
+Copyright 2003-2018 Intel Corporation.
+$ mpiname -a
+  [not available: 'mpiname' not found]
+$ ompi_info --parsable
+  [not available: 'ompi_info' not found]
+$ ucx_info -v
+# UCT version=1.5.0 revision 02078b9
+# configured with: --build=x86_64-redhat-linux-gnu --host=x86_64-redhat-linux-gnu --program-prefix= --disable-dependency-tracking --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --sysconfdir=/etc --datadir=/usr/share --includedir=/usr/include --libdir=/usr/lib64 --libexecdir=/usr/libexec --localstatedir=/var --sharedstatedir=/var/lib --mandir=/usr/share/man --infodir=/usr/share/info --disable-optimizations --disable-logging --disable-debug --disable-assertions --enable-mt --disable-params-check
+
+==================== RDMA user-space packages ====================
+# ESTABLISHES : presence of rdma-core / libibverbs / perftest
+# CANNOT TELL : that the kernel driver is loaded or a port is up
+$ dpkg -l | grep -Ei 'rdma-core|ibverbs|perftest|mlnx|ofed'
+  [not available: 'dpkg' not found]
+$ rpm -qa | grep -Ei 'rdma-core|ibverbs|perftest|mlnx|ofed'
+kmod-srp-4.5-OFED.4.5.1.0.1.1.gb4fdfac.rhel7u4.x86_64
+libibumad-43.1.1.MLNX20180612.87b4d9b-0.1.45101.x86_64
+dapl-devel-2.1.10mlnx-OFED.3.4.2.1.0.45101.x86_64
+knem-1.1.3.90mlnx1-OFED.4.4.2.5.2.1.g993678c.rhel7u4.x86_64
+librxe-devel-static-41mlnx1-OFED.4.4.2.4.6.45101.x86_64
+opensm-devel-5.3.0.MLNX20181108.33944a2-0.1.45101.x86_64
+mlnx-fw-updater-4.5-1.0.1.0.x86_64
+libibverbs-devel-static-41mlnx1-OFED.4.5.0.1.0.45101.x86_64
+ibsim-0.7mlnx1-0.11.g85c342b.45101.x86_64
+ofed-scripts-4.5-OFED.4.5.1.0.1.x86_64
+libibmad-5.0.0.MLNX20181022.0361c15-0.1.45101.x86_64
+perftest-4.4-0.5.g1ceab48.45101.x86_64
+kmod-kernel-mft-mlnx-4.11.0-1.rhel7u4.x86_64
+libibverbs-41mlnx1-OFED.4.5.0.1.0.45101.x86_64
+librxe-41mlnx1-OFED.4.4.2.4.6.45101.x86_64
+libibmad-devel-5.0.0.MLNX20181022.0361c15-0.1.45101.x86_64
+opensm-5.3.0.MLNX20181108.33944a2-0.1.45101.x86_64
+mlnx-ofa_kernel-4.5-OFED.4.5.1.0.1.1.gb4fdfac.rhel7u4.x86_64
+kmod-isert-4.5-OFED.4.5.1.0.1.1.gb4fdfac.rhel7u4.x86_64
+libmlx4-devel-41mlnx1-OFED.4.5.0.0.3.45101.x86_64
+$ ofed_info -s
+MLNX_OFED_LINUX-4.5-1.0.1.0:
+
+==================== InfiniBand devices ====================
+# ESTABLISHES : HCAs visible to user space (device names, GUIDs)
+# CANNOT TELL : link state or speed (see ibv_devinfo / ibstat)
+$ ibv_devices
+    device          	   node GUID
+    ------          	----------------
+    mlx4_0          	001e670300f255fe
+$ ls -l /dev/infiniband/
+total 0
+crw------- 1 root root 231,  64 Aug  7 16:39 issm0
+crw-rw-rw- 1 root root  10,  57 Aug  7 16:39 rdma_cm
+crw-rw-rw- 1 root root 231, 224 Aug  7 16:39 ucm0
+crw------- 1 root root 231,   0 Aug  7 16:39 umad0
+crw-rw-rw- 1 root root 231, 192 Aug  7 16:39 uverbs0
+# ESTABLISHES : /dev/infiniband/uverbs* permissions decide whether an ordinary user can open the HCA
+# CANNOT TELL : -
+
+==================== Ports / link state ====================
+# ESTABLISHES : port state (ACTIVE/DOWN), physical state, LID, rate (e.g. 200 Gb/sec HDR), MTU
+# CANNOT TELL : the remote side or the switch topology
+$ ibv_devinfo -v
+hca_id:	mlx4_0
+	transport:			InfiniBand (0)
+	fw_ver:				2.11.1308
+	node_guid:			001e:6703:00f2:55fe
+	sys_image_guid:			001e:6703:00f2:5601
+	vendor_id:			0x02c9
+	vendor_part_id:			4099
+	hw_ver:				0x1
+	board_id:			INCX-3I355920151
+	phys_port_cnt:			1
+	max_mr_size:			0xffffffffffffffff
+	page_size_cap:			0xfffffe00
+	max_qp:				425912
+	max_qp_wr:			16351
+	device_cap_flags:		0x047c9c76
+					BAD_PKEY_CNTR
+					BAD_QKEY_CNTR
+					AUTO_PATH_MIG
+					CHANGE_PHY_PORT
+					UD_AV_PORT_ENFORCE
+					PORT_ACTIVE_EVENT
+					SYS_IMAGE_GUID
+					RC_RNR_NAK_GEN
+					XRC
+					Unknown flags: 0x046c8000
+	device_cap_exp_flags:		0x5000401600000000
+					EXP_DEVICE_QPG
+					EXP_UD_RSS
+					EXP_CROSS_CHANNEL
+					EXP_MR_ALLOCATE
+					EXT_ATOMICS
+					EXP_MASKED_ATOMICS
+	max_sge:			32
+	max_sge_rd:			30
+	max_cq:				65408
+	max_cqe:			4194303
+	max_mr:				524032
+	max_pd:				32764
+	max_qp_rd_atom:			16
+	max_ee_rd_atom:			0
+	max_res_rd_atom:		6814592
+	max_qp_init_rd_atom:		128
+	max_ee_init_rd_atom:		0
+	atomic_cap:			ATOMIC_HCA (1)
+	log atomic arg sizes (mask)		0x8
+	masked_log_atomic_arg_sizes (mask)	0x8
+	masked_log_atomic_arg_sizes_network_endianness (mask)	0x0
+	max fetch and add bit boundary	64
+	log max atomic inline		3
+	max_ee:				0
+	max_rdd:			0
+	max_mw:				0
+	max_raw_ipv6_qp:		0
+	max_raw_ethy_qp:		0
+	max_mcast_grp:			8192
+	max_mcast_qp_attach:		248
+	max_total_mcast_qp_attach:	2031616
+	max_ah:				2147483647
+	max_fmr:			0
+	max_srq:			65472
+	max_srq_wr:			16383
+	max_srq_sge:			31
+	max_pkeys:			128
+	local_ca_ack_delay:		15
+	hca_core_clock:			317000
+	max_klm_list_size:		0
+	max_send_wqe_inline_klms:	0
+	max_umr_recursion_depth:	0
+	max_umr_stride_dimension:	0
+	general_odp_caps:
+	max_size:			0x0
+	rc_odp_caps:
+					NO SUPPORT
+	uc_odp_caps:
+					NO SUPPORT
+	ud_odp_caps:
+					NO SUPPORT
+	dc_odp_caps:
+					NO SUPPORT
+	xrc_odp_caps:
+$ ibstat
+  [not available: 'ibstat' not found]
+$ ibstatus
+  [not available: 'ibstatus' not found]
+$ rdma link show
+  [not available: 'rdma' not found]
+
+==================== Fabric (needs switch connectivity and often root) ====================
+# ESTABLISHES : other nodes/switches reachable through the subnet
+# CANNOT TELL : anything if the port is not connected; may require privileges
+$ ibhosts
+  [not available: 'ibhosts' not found]
+$ ibswitches
+  [not available: 'ibswitches' not found]
+$ iblinkinfo
+  [not available: 'iblinkinfo' not found]
+$ sminfo
+  [not available: 'sminfo' not found]
+
+==================== RDMA benchmarking utilities (perftest) ====================
+# ESTABLISHES : whether ib_write_bw / ib_write_lat / ib_send_bw exist for calibration
+# CANNOT TELL : performance: they must be RUN (see scripts/cluster_rdma_microbench.sh)
+  ib_write_bw: /usr/bin/ib_write_bw
+  ib_write_lat: /usr/bin/ib_write_lat
+  ib_read_bw: /usr/bin/ib_read_bw
+  ib_send_bw: /usr/bin/ib_send_bw
+  ib_send_lat: /usr/bin/ib_send_lat
+
+==================== Scheduler ====================
+# ESTABLISHES : batch system used to obtain the node (SLURM/PBS)
+# CANNOT TELL : -
+$ sinfo
+  [not available: 'sinfo' not found]
+$ squeue -u student4
+  [not available: 'squeue' not found]
+$ qstat
+Job ID          Username Queue    Jobname    SessID NDS TSK Memory Time  S Time
+--------------- -------- -------- ---------- ------ --- --- ------ ----- - -----
+28350.master.lo student3 workq    student4_2    --    1   1    --    --  R   -- 
+28532.master.lo student3 workq    student4_2    --    2   2    --    --  R   -- 
+28928.master.lo student3 workq    student4_2    --    2   2    --    --  R   -- 
+28929.master.lo student3 workq    student4_2    --    2   2    --    --  R   -- 
+SLURM_JOB_ID=<none>  SLURM_NODELIST=<none>
+
+==================== NVIDIA BlueField / DPA (expected: NOT available) ====================
+# ESTABLISHES : presence of BlueField DPUs or DOCA/FlexIO SDK
+# CANNOT TELL : -
+$ lspci | grep -i -E 'mellanox|nvidia|bluefield'
+  [not available: 'lspci' not found]
+$ ls /opt/mellanox/doca
+ls: cannot access /opt/mellanox/doca: No such file or directory
+
+==================== Independent-endpoint assessment ====================
+ACTIVE InfiniBand ports on this node: 1
+Nodes available to this project (confirmed by the student): 1
+CONCLUSION: no second, independent RDMA endpoint (no second node). Real long-haul or multi-node
+reliability experiments are NOT possible; use the software simulator (build/sdrsim) and label all
+network times as virtual and all losses as simulated. Local perftest loopback numbers may be used only
+as calibration of the local HCA path (scripts/cluster_rdma_microbench.sh).

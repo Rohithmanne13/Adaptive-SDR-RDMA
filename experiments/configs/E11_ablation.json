@@ -1,0 +1,104 @@
+{
+  "id": "E11",
+  "title": "Ablation study of the adaptive controller",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "64K",
+          "4M",
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          0.0001,
+          0.001,
+          0.01
+        ],
+        "--burst": [
+          1,
+          8,
+          32
+        ],
+        "--strategy": [
+          "adaptive",
+          "adaptive/no_size",
+          "adaptive/no_pattern",
+          "adaptive/no_parity",
+          "adaptive/no_cpu",
+          "adaptive/oracle",
+          "sr_nack",
+          "xor:32:8",
+          "mds:32:8"
+        ]
+      }
+    },
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "4M",
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--phases": [
+          "1e-5:1:60,1e-2:16:60,1e-3:1:60,3e-3:32:60"
+        ],
+        "--strategy": [
+          "adaptive",
+          "adaptive/no_size",
+          "adaptive/no_pattern",
+          "adaptive/no_parity",
+          "adaptive/no_cpu",
+          "adaptive/oracle",
+          "sr_nack",
+          "xor:32:8",
+          "mds:32:8"
+        ]
+      }
+    },
+    {
+      "tag": "cpumeas",
+      "cpu": "measured",
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "4M",
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          0.001,
+          0.01
+        ],
+        "--burst": [
+          1,
+          8
+        ],
+        "--strategy": [
+          "adaptive",
+          "adaptive/no_cpu",
+          "adaptive/oracle",
+          "sr_nack",
+          "xor:32:8",
+          "mds:32:8"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

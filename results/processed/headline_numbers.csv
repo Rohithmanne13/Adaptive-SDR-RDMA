@@ -1,0 +1,25 @@
+experiment,metric,value,unit,definition,source,configurations
+E4,adaptive_within_5pct_of_best,93.4066,% of configs,share of configurations with ratio_to_best <= 1.05,results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_at_least_as_good_as_best,65.3846,% of configs,share of configurations with ratio_to_best <= 1.0,results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_beats_every_fixed,6.5934,% of configs,share of configurations with ratio_to_best < 0.995 (more than 0.5 % faster than the best fixed),results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_beats_every_fixed_strict,17.5824,% of configs,"share of configurations with ratio_to_best < 1.0 (any margin, includes noise-level differences)",results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_best_ratio_to_best,0.4881,ratio,minimum ratio_to_best (largest win over the best fixed),results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_geomean_ratio_to_best,0.9992,ratio,geometric mean of ratio_to_best,results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_worst_ratio_to_best,1.2204,ratio,maximum ratio_to_best (worst case),results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_geomean_speedup_vs_worst_fixed,1.4723,x,geometric mean of (worst fixed median / adaptive median),results/processed/E4_adaptive_vs_fixed.csv,182
+E4,adaptive_max_speedup_vs_worst_fixed,9.8693,x,maximum of (worst fixed median / adaptive median),results/processed/E4_adaptive_vs_fixed.csv,182
+E4,fixed_mds:32:8_geomean_ratio_to_best,1.0984,ratio,fixed strategy mds:32:8: geometric mean of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_mds:32:8_worst_ratio_to_best,1.8403,ratio,fixed strategy mds:32:8: maximum of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_sr_nack_geomean_ratio_to_best,1.1327,ratio,fixed strategy sr_nack: geometric mean of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_sr_nack_worst_ratio_to_best,3.4143,ratio,fixed strategy sr_nack: maximum of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_xor:32:8_geomean_ratio_to_best,1.164,ratio,fixed strategy xor:32:8: geometric mean of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_xor:32:8_worst_ratio_to_best,2.8588,ratio,fixed strategy xor:32:8: maximum of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_xor:8:2_geomean_ratio_to_best,1.1745,ratio,fixed strategy xor:8:2: geometric mean of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_xor:8:2_worst_ratio_to_best,2.8574,ratio,fixed strategy xor:8:2: maximum of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_sr_rto_geomean_ratio_to_best,1.3511,ratio,fixed strategy sr_rto: geometric mean of its median / best fixed median,results/processed/E4_summary.csv,182
+E4,fixed_sr_rto_worst_ratio_to_best,7.8296,ratio,fixed strategy sr_rto: maximum of its median / best fixed median,results/processed/E4_summary.csv,182
+E3,minimal_nack_median_retx_byte_reduction,73.2346,%,median over configurations with retransmissions of 1 - retx bytes(minimal) / retx bytes(paper),results/processed/E3_summary.csv,559
+E3,minimal_nack_median_completion_ratio,1.0,ratio,median of median completion (minimal) / median completion (paper),results/processed/E3_summary.csv,810
+E3,minimal_nack_slower_than_paper,11.9753,% of configs,share of configurations where minimal NACK is more than 5% slower than the paper's resend,results/processed/E3_summary.csv,810
+E3,minimal_nack_slower_at_5_to_10pct_loss,93.0,configs,"of those slower configurations, how many are at 5-10 % packet loss",results/processed/E3_summary.csv,97
+E3,minimal_nack_worst_ratio,2.6079,ratio,maximum of median completion (minimal) / (paper),results/processed/E3_summary.csv,810

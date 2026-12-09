@@ -1,0 +1,19 @@
+{
+  "artifact": "https://github.com/spcl/sdr-rdma-artifact",
+  "commit": "49a24af61dd1326fa91e0e93062ff2c15ec3f229",
+  "backend": "transcribed",
+  "module": "experiments/scripts/sdr_model_transcribed.py (transcription of sdr-model/fct_model.py)",
+  "numpy_seed": 12345,
+  "parameters": {
+    "pkt": 4096,
+    "bw_gbps": 400,
+    "D": 8.192e-05,
+    "RTT": 25.0,
+    "RTO": 75.0,
+    "Pdrop": 1e-05,
+    "fec": [
+      32,
+      8
+    ]
+  }
+}

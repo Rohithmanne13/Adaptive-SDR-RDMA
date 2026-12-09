@@ -1,0 +1,136 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": {
+    "--xor-enc": 3154500000.0,
+    "--xor-dec": 3007700000.0,
+    "--mds-enc": 108000000.0,
+    "--mds-dec": 106900000.0,
+    "--cores": 4
+  },
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E11",
+  "config_file": "experiments/configs/E11_ablation.json",
+  "config": {
+    "id": "E11",
+    "title": "Ablation study of the adaptive controller",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "64K",
+            "4M",
+            "128M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1,
+            8,
+            32
+          ],
+          "--strategy": [
+            "adaptive",
+            "adaptive/no_size",
+            "adaptive/no_pattern",
+            "adaptive/no_parity",
+            "adaptive/no_cpu",
+            "adaptive/oracle",
+            "sr_nack",
+            "xor:32:8",
+            "mds:32:8"
+          ]
+        }
+      },
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "4M",
+            "128M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--phases": [
+            "1e-5:1:60,1e-2:16:60,1e-3:1:60,3e-3:32:60"
+          ],
+          "--strategy": [
+            "adaptive",
+            "adaptive/no_size",
+            "adaptive/no_pattern",
+            "adaptive/no_parity",
+            "adaptive/no_cpu",
+            "adaptive/oracle",
+            "sr_nack",
+            "xor:32:8",
+            "mds:32:8"
+          ]
+        }
+      },
+      {
+        "tag": "cpumeas",
+        "cpu": "measured",
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "4M",
+            "128M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            0.001,
+            0.01
+          ],
+          "--burst": [
+            1,
+            8
+          ],
+          "--strategy": [
+            "adaptive",
+            "adaptive/no_cpu",
+            "adaptive/oracle",
+            "sr_nack",
+            "xor:32:8",
+            "mds:32:8"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "paper"
+  },
+  "runs": 1545,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:37:03 IST",
+  "finished": "2026-10-31 17:38:54 IST",
+  "wall_seconds": 111.2,
+  "failed_runs": 0
+}

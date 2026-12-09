@@ -1,0 +1,66 @@
+{
+  "id": "E9",
+  "title": "Adaptive parity configuration",
+  "blocks": [
+    {
+      "grid": {
+        "scenario": [
+          "LH"
+        ],
+        "--size": [
+          "128M"
+        ],
+        "--chunk": [
+          "4K"
+        ],
+        "--loss": [
+          1e-05,
+          0.0001,
+          0.001,
+          0.01
+        ],
+        "--burst": [
+          1,
+          8
+        ],
+        "--strategy": [
+          "xor:8:1",
+          "xor:8:2",
+          "xor:8:4",
+          "xor:16:1",
+          "xor:16:2",
+          "xor:16:4",
+          "xor:16:8",
+          "xor:32:1",
+          "xor:32:2",
+          "xor:32:4",
+          "xor:32:8",
+          "xor:64:1",
+          "xor:64:2",
+          "xor:64:4",
+          "xor:64:8",
+          "mds:8:1",
+          "mds:8:2",
+          "mds:8:4",
+          "mds:16:1",
+          "mds:16:2",
+          "mds:16:4",
+          "mds:16:8",
+          "mds:32:1",
+          "mds:32:2",
+          "mds:32:4",
+          "mds:32:8",
+          "mds:64:1",
+          "mds:64:2",
+          "mds:64:4",
+          "mds:64:8",
+          "sr_nack",
+          "adaptive",
+          "adaptive/no_parity"
+        ]
+      }
+    }
+  ],
+  "reps": 5,
+  "cpu": "paper"
+}

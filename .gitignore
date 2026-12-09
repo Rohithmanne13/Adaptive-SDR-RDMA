@@ -1,0 +1,13 @@
+build/
+build-asan/
+third_party/
+results/raw/*_quick/
+__pycache__/
+*.pyc
+deliverables/
+results/raw/E*/*.csv
+results/raw/E*/*.log
+!results/raw/E10/codec_profile.csv
+results/raw/R2/*.csv
+results/raw/R2/*.log
+!results/raw/E10_cluster/codec_profile.csv

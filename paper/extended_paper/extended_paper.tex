@@ -1,0 +1,157 @@
+% Extended paper (2 pages), IEEE conference format (IEEEtran), following the HiPC SRS camera-ready sample.
+% Build: pdflatex extended_paper && bibtex extended_paper && pdflatex extended_paper && pdflatex extended_paper
+% Every number in this paper is computed from results/processed/ (see experiments/scripts/check_paper_numbers.py);
+% all network times are simulated (virtual time, simulated losses).
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\x}{\ensuremath{\times}}
+
+\begin{document}
+
+\title{Adaptive and Performance-Aware Software-Defined\\ Reliability for RDMA Communication}
+
+\author{\IEEEauthorblockN{Rohith Sai Manne\textsuperscript{$*$}}
+\IEEEauthorblockA{International Institute of Information Technology Bangalore, India\\
+Rohith.Sai@iiitb.ac.in}}
+
+\maketitle
+{\renewcommand{\thefootnote}{$*$}\footnotetext{Student Author, B.Tech.}}
+
+\begin{abstract}
+SDR-RDMA~\cite{khalilov2025sdr} moves RDMA reliability into software via a receive-buffer bitmap
+and shows that neither selective retransmission (SR) nor erasure coding (EC) is always best, but leaves the
+choice to the user and assumes independent losses. This work adds an \emph{adaptive, performance-aware} controller
+that estimates loss rate and burstiness from the bitmap, predicts the completion time of SR and 30
+XOR/MDS$(k,m)$ codes with SDR-RDMA's model extended to burst losses and exposed CPU cost, and picks the
+fastest per message. SDR-RDMA's model is reproduced (simulator error $\le$0.62\,\%). In 182 simulated
+configurations the controller is within 5\,\% of the hindsight-best fixed strategy in 93.4\,\% of cases
+and up to 9.9\x\ faster than the worst; ignoring
+burstiness costs up to 1.73\x, ignoring CPU cost up to 2.5\x. Network times and losses are simulated; CPU costs are measured.
+\end{abstract}
+
+\section{Introduction}
+Cross-datacenter training runs RDMA over links with millisecond RTTs, gigabyte bandwidth--delay products and
+loss rates spanning orders of magnitude~\cite{khalilov2025sdr}. NIC-based Go-Back-N/SR costs at least one RTT
+per loss, and forward error correction needs new silicon. SDR-RDMA solves the \emph{mechanism}: unreliable
+one-packet writes plus a bitmap of received chunks let software (offloaded to the NVIDIA DPA) implement SR or
+EC; a guided choice improves mean and p99.9 completion time by up to 5\x\ and 12\x~\cite{khalilov2025sdr}.
+
+\textbf{Problem and approach.} SDR-RDMA leaves the choice of scheme to the user and models
+losses as independent, although congestion losses come in bursts. This work addresses the open \emph{policy} problem: \textbf{which scheme, with which
+parameters, for which message}, when loss rate and burstiness are unknown and change. One adaptive mechanism
+covers the five aspects of Table~\ref{tab:ext}.
+The code is at \url{https://github.com/Rohithmanne13/Adaptive-SDR-RDMA}.
+
+\textbf{Related work.} XOR parity repairs one loss per group and MDS (Reed--Solomon) codes any $m$ of $k{+}m$
+chunks at higher CPU cost; bursts, modelled by Gilbert--Elliott channels~\cite{gilbert1960burst}, defeat XOR
+groups. IRN~\cite{mittal2018irn} redesigns in-NIC retransmission; LoWAR~\cite{zuo2024lowar} and COMET~\cite{qian2026comet}
+add FEC to RDMA over lossy WANs. Adaptive hybrid ARQ~\cite{miodek2026harq} is established in general transport; no prior
+work was found that adapts SDR-style RDMA reliability to burstiness estimated from the receive bitmap.
+
+\textbf{Limitations.} Network results are simulated (no two-endpoint, long-haul, multi-node or DPA run; no congestion control; two-state loss model).
+
+\begin{table*}[t]
+\centering
+\caption{The five extensions vs.\ SDR-RDMA~\cite{khalilov2025sdr}}
+\label{tab:ext}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Extension} & \textbf{Goal} & \textbf{SDR-RDMA already} & \textbf{Realisation in this work}\\
+\midrule
+Adaptive reliability selection & Choose SR or EC per message & Offline decision map; manual choice & Argmin of predicted completion over 31 candidates\\
+Adaptive erasure coding & Adapt parity to observed loss & Manual sweep; MDS(32,8) default & Code type and $(k,m)$ chosen from the loss estimate\\
+Message-size-aware optimisation & Account for message and chunk size & Size dependence analysed & Size and chunk size enter the cost model\\
+Loss-pattern-aware recovery & Handle random and burst losses & Model assumes i.i.d.\ losses & Markov loss model; burstiness from the bitmap\\
+Performance optimisation & Cut latency, overhead, CPU cost & Codec cost measured, not modelled & Exposed-CPU term; minimal NACK ($-$73\,\% resent bytes)\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Design}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\columnwidth]{fig_design.pdf}
+\caption{The adaptive reliability loop: per message, the fastest candidate is predicted from the loss rate and burstiness in the SDR bitmap.}
+\label{fig:design}
+\end{figure}
+\textbf{Substrate.} A C11 library re-implements SDR in software: 48-byte chunk headers with CRC-32, the
+receive bitmap, SR (RTO, SACK, NACK), and XOR and Cauchy Reed--Solomon codes with SR fallback. A message
+succeeds only if the bitmap is full and its CRC matches; duplicates never overwrite data.
+
+\textbf{Controller (Fig.~\ref{fig:design}).} The controller predicts, for every candidate $s$ (SR, or
+XOR/MDS$(k,m)$ with parity at most the data), the cost $J(s)=\mathbb{E}[T_{\mathrm{net}}]$ ${}+{}$
+$w\,\mathbb{E}[T_{\mathrm{cpu}}]$ and picks the minimum, with no hand-tuned thresholds. For SR, $\mathbb{E}[T]=$
+$M T_c+(\mathbb{E}[R_{\max}]-1)(\mathrm{RTO}+T_c)+\mathrm{RTT}$ with $\mathbb{E}[R_{\max}]=1+{}$
+$\sum_{q\ge2}[1-G_N(1-p^{q-2})]$, where $G_N$, the generating function of
+first-pass losses under a two-state chunk-level Markov chain (loss $p$, $P(\text{loss}\mid\text{loss})=q_{11}$),
+is computed exactly by a $2{\times}2$ matrix power and reduces to SDR-RDMA's formula when $q_{11}=p$. For EC,
+the probability that a submessage cannot be decoded is computed exactly by dynamic programming over the
+transmission order. The CPU term charges encoding that cannot hide behind injection,
+$\max(0,S/r_{\mathrm{enc}}-S/B)$, plus the last decode. $(p,q_{11})$ are Beta-smoothed counts of losses and
+loss-after-loss pairs in the bitmap (forgetting factor $\lambda=0.9$). A failed EC submessage requests only
+the chunks needed to decode it (\emph{minimal NACK}).
+
+\section{Evaluation}
+\textbf{Testbed.} An InfiniBand cluster with a head node and eight compute nodes (Mellanox ConnectX-3, mlx4) and no
+BlueField DPA; one node (Xeon E5-2630 v4) runs the tests, CPU measurements and the authors' model, and a workstation
+(Core i7-13700HX) runs the simulation campaign. Reliability is evaluated with a discrete-event simulator (virtual time; simulated Bernoulli/Gilbert losses, not
+physical IB losses) that in data mode moves real bytes with real CRC and coding. Links: long-haul (LH) 400\,Gbit/s, 25\,ms RTT (SDR-RDMA case study); datacenter (DC) 200\,Gbit/s,
+5\,$\mu$s. Messages 4\,KiB--1\,GiB, chunks 4--64\,KiB, loss $10^{-7}$--10\,\%, burst length 1--32; 5 seeded
+repetitions with warm-up; medians and 95\,\% CIs; 35\,780 runs, 9.16\,M messages. Sets: E4 adaptive vs.\ fixed, E5--E7 size/chunk/loss, E8 bursts, E9 parity, E10 CPU, E11 ablation, E12 sensitivity,
+E13 testbed. The simulator is validated against the official
+artifact~\cite{sdrartifact2025}; all 40 tests pass (ASan/UBSan clean; also on the testbed, gcc 4.8.5/9.3.1).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.79\columnwidth]{fig_results.pdf}
+\caption{(a) Adaptive vs.\ fixed (geo-mean ratio to the hindsight-best fixed strategy; worst in brackets). (b) Burst-aware vs.\ burst-blind. Simulated.}
+\label{fig:res}
+\end{figure}
+
+\textbf{Reproduction.} With the authors' unmodified model run on the testbed, six of nine quantitative
+statements of SDR-RDMA are reproduced directly (max.\ mean EC/SR speed-up 6.59\x\ vs.\ $\approx$6.5\x), three
+partially; the simulator matches it to a median of $\approx$0\,\% (MDS), 0.62\,\% (SR) and 0.01\,\% (XOR).
+
+\textbf{(1) Selection.} Over 182 configurations (E4: LH/DC, 4\,KiB--128\,MiB, 0--10\,\% loss, random/burst)
+it matches or beats the hindsight-best fixed strategy in 65.4\,\% of cases and is within 5\,\% in 93.4\,\%
+(Fig.~\ref{fig:res}a), geo-mean 0.999 (worst 1.22\x); the best single code, MDS(32,8), averages 1.098. It picks EC on long links up to
+the bandwidth--delay product, SR for huge messages and $\mu$s RTTs.
+
+\textbf{(2) Parity.} Against all 30 fixed XOR/MDS codes plus SR, the adaptive choice is within 0--3\,\% of
+the best; without adaptive parity it is up to 2.54\x\ (E9) and 2.55\x\ (E11) slower.
+
+\textbf{(3) Size.} As in SDR-RDMA, SR wins for multi-GiB messages; ratios stay at 0.90--1.005 (size),
+0.96--1.03 (chunk) and 0.74--1.02 (loss rate); the size-blind ablation is up to 1.10\x\ slower.
+
+\textbf{(4) Loss pattern.} An i.i.d.\ model over-estimates what XOR groups repair under bursts: the
+burst-blind variant is up to 1.73\x\ slower (Fig.~\ref{fig:res}b). With bursts (E8) the controller is within 5\,\% in 94\,\% of 36 configs, up to 15\,\% better than every fixed code. Under changing conditions the controller beats
+every fixed strategy by 6.5--13\,\%, and its estimator costs at most 3.9\,\% versus knowing the true parameters.
+
+\textbf{(5) Performance.} With the measured (unoptimised) codecs, MDS encoding of 16\,MiB takes
+$\approx$188\,ms vs.\ $\approx$11\,ms for XOR (all 12\,000 real-byte transfers verified, E10); the CPU-blind
+variant is up to 2.5\x\ (E11) and 13.5\x\ (E12) slower. Minimal NACK cuts retransmitted bytes by a median of
+73\,\% at equal median completion, but is ${>}$5\,\% slower in 12\,\% of configurations, mostly at 5--10\,\% loss.
+
+\textbf{Robustness, testbed, scale.} Ratios stay at 0.92--1.04 for RTT 5\,$\mu$s--100\,ms and 0.94--1.00 for
+100--1600\,Gbit/s (E12). With the testbed's measured IB loopback (45.9\,Gbit/s) and codec rates (E13), it
+correctly selects SR-NACK in all 162 configurations. A ring-Allreduce model over 2--16 datacenters
+(not a multi-node run) keeps adaptive/EC 1.6--2.2\x\ faster than SR-NACK. \textbf{Weak spots:} at
+5--10\,\% loss it trails MDS(32,8) by up to 1.22\x\ (bursts, LH) and is up to 1.16\x\ slower for small DC messages.
+
+\section{Conclusion and Future Work}
+A burst- and CPU-aware controller on SDR-RDMA's bitmap picks near-optimal strategies without knowing the
+conditions; next come a two-node verbs prototype with WAN emulation, real loss traces and NIC/DPA offload.
+
+\section*{Acknowledgment}
+Used Claude Code AI agent.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

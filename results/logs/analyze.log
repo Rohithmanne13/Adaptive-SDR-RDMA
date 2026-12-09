@@ -1,0 +1,29 @@
+[E5] 227100 messages -> 200 configuration/strategy rows, 40 adaptive comparisons
+[E6] 787520 messages -> 576 configuration/strategy rows, 144 adaptive comparisons
+[E7] 273600 messages -> 240 configuration/strategy rows, 40 adaptive comparisons
+[E8] 259200 messages -> 288 configuration/strategy rows, 72 adaptive comparisons
+[E9] 79200 messages -> 264 configuration/strategy rows, 16 adaptive comparisons
+Traceback (most recent call last):
+  File "/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/analyze.py", line 195, in <module>
+    main()
+  File "/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/analyze.py", line 179, in main
+    df = load_raw(eid, raw)
+  File "/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/analyze.py", line 42, in load_raw
+    parsed = df["label"].str.split(";").apply(lambda xs: dict(x.split("=", 1) for x in xs if "=" in x))
+  File "/home/rohith/.local/lib/python3.10/site-packages/pandas/core/series.py", line 4943, in apply
+    ).apply()
+  File "/home/rohith/.local/lib/python3.10/site-packages/pandas/core/apply.py", line 1422, in apply
+    return self.apply_standard()
+  File "/home/rohith/.local/lib/python3.10/site-packages/pandas/core/apply.py", line 1502, in apply_standard
+    mapped = obj._map_values(
+  File "/home/rohith/.local/lib/python3.10/site-packages/pandas/core/base.py", line 925, in _map_values
+    return algorithms.map_array(arr, mapper, na_action=na_action, convert=convert)
+  File "/home/rohith/.local/lib/python3.10/site-packages/pandas/core/algorithms.py", line 1743, in map_array
+    return lib.map_infer(values, mapper, convert=convert)
+  File "pandas/_libs/lib.pyx", line 2999, in pandas._libs.lib.map_infer
+  File "/mnt/c/Users/rohit/Downloads/NHPC_Paper/NWC_SDR_Adaptive_Project/experiments/scripts/analyze.py", line 42, in <lambda>
+    parsed = df["label"].str.split(";").apply(lambda xs: dict(x.split("=", 1) for x in xs if "=" in x))
+TypeError: 'float' object is not iterable
+FAILED E10
+[E11] 332100 messages -> 309 configuration/strategy rows, 198 adaptive comparisons
+[E12] 305100 messages -> 388 configuration/strategy rows, 95 adaptive comparisons

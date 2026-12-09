@@ -1,0 +1,107 @@
+{
+  "hostname": "RohithPC",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cpus": 24,
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "sdrsim_sha256": "bd5a804f0616e6f824a0ee8ea151dd00883fd3390b6c7222e2487a38558192a5",
+  "cpu_profile_measured": null,
+  "cpu_profile_paper": {
+    "--xor-enc": 12500000000.0,
+    "--xor-dec": 12500000000.0,
+    "--mds-enc": 6250000000.0,
+    "--mds-dec": 6250000000.0,
+    "--cores": 4
+  },
+  "experiment": "E7",
+  "config_file": "experiments/configs/E7_loss_rate.json",
+  "config": {
+    "id": "E7",
+    "title": "Effect of loss rate",
+    "blocks": [
+      {
+        "grid": {
+          "scenario": [
+            "LH"
+          ],
+          "--size": [
+            "128M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            0,
+            1e-07,
+            1e-06,
+            1e-05,
+            3e-05,
+            0.0001,
+            0.0003,
+            0.001,
+            0.003,
+            0.01,
+            0.03,
+            0.1
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_rto",
+            "sr_nack",
+            "xor:32:8",
+            "xor:8:2",
+            "mds:32:8",
+            "adaptive"
+          ]
+        }
+      },
+      {
+        "grid": {
+          "scenario": [
+            "DC",
+            "MET"
+          ],
+          "--size": [
+            "1M",
+            "16M"
+          ],
+          "--chunk": [
+            "4K"
+          ],
+          "--loss": [
+            0,
+            1e-06,
+            1e-05,
+            0.0001,
+            0.001,
+            0.01,
+            0.1
+          ],
+          "--burst": [
+            1
+          ],
+          "--strategy": [
+            "sr_rto",
+            "sr_nack",
+            "xor:32:8",
+            "xor:8:2",
+            "mds:32:8",
+            "adaptive"
+          ]
+        }
+      }
+    ],
+    "reps": 5,
+    "cpu": "paper"
+  },
+  "runs": 1200,
+  "jobs": 20,
+  "quick": false,
+  "started": "2026-10-31 17:30:57 IST",
+  "finished": "2026-10-31 17:31:55 IST",
+  "wall_seconds": 57.8,
+  "failed_runs": 0
+}

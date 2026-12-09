@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N nwc_2node_ib
+#PBS -l nodes=2:ppn=1
+#PBS -l walltime=00:05:00
+#PBS -j oe
+#PBS -o /home/student4/BT2024144/NWC_SDR_Adaptive_Project/cluster_jobs/two_node_perftest.out
+# Real TWO-ENDPOINT InfiniBand measurement between two compute nodes (PREPARED, NOT YET RUN).
+# Requires that student4 jobs can run on compute nodes (see docs/cluster_setup.md section 7).
+cd /home/student4/BT2024144/NWC_SDR_Adaptive_Project
+NODES=($(sort -u "$PBS_NODEFILE")); A=${NODES[0]}; B=${NODES[1]}
+OUT=results/env/perftest_two_node_${A}_${B}_$(date +%Y%m%d_%H%M%S).txt
+{
+echo "# two-node perftest: server=$A client=$B $(date -Is)"
+for T in ib_write_bw ib_write_lat; do for S in 4096 65536 1048576; do
+  echo "## $T size=$S"
+  ssh "$A" "$T -d mlx4_0 -s $S -F --report_gbits" >/dev/null 2>&1 &
+  sleep 2
+  ssh "$B" "$T -d mlx4_0 -s $S -F --report_gbits $A" 2>&1 | tail -n 4
+  wait
+done; done
+} > "$OUT"
+echo "written $OUT"
