@@ -378,8 +378,8 @@ def deliverables(make_zip: bool):
                  ("presentation/slides/final_presentation.pdf", "final_presentation.pdf"),
                  ("presentation/speaker_notes/speaker_notes.pdf", "speaker_notes.pdf"),
                  ("docs/future_work.pdf", "future_work_roadmap.pdf"),
-                 ("paper/extended_paper/extended_paper.pdf", "extended_research_paper_2pages.pdf"),
-                 ("paper/extended_paper", "extended_research_paper_source")]:
+                 ("paper/extended_paper/Adaptive_SDR_RDMA.pdf", "Adaptive_SDR_RDMA.pdf"),
+                 ("paper/extended_paper", "Adaptive_SDR_RDMA_source")]:
         cp(s, f + d)
     if make_zip:
         archive()

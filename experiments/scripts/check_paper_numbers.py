@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 check_paper_numbers.py — recompute every number quoted in the 2-page paper
-(paper/extended_paper/extended_paper.tex) from the project's own data and check it against the text.
+(paper/extended_paper/Adaptive_SDR_RDMA.tex) from the project's own data and check it against the text.
 
 For each claim it records: the text as written in the paper, the value recomputed from data, the source
 file(s), and two checks:
-  in_tex    the quoted text really appears in extended_paper.tex
+  in_tex    the quoted text really appears in Adaptive_SDR_RDMA.tex
   matches   the recomputed value, rounded as in the paper, equals the quoted value
               (or, for ranges, the recomputed range rounds to the quoted range)
 Claims that are facts quoted from the ORIGINAL SDR-RDMA paper are marked source = "SDR-RDMA paper" and are
@@ -31,7 +31,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "results" / "processed"
-TEX = (ROOT / "paper" / "extended_paper" / "extended_paper.tex").read_text()
+TEX = (ROOT / "paper" / "extended_paper" / "Adaptive_SDR_RDMA.tex").read_text()
 TEX_FLAT = " ".join(TEX.split())
 KEYS = ["p_block", "p_cpu", "p_scenario", "p_size", "p_chunk", "p_loss", "p_burst"]
 rows = []

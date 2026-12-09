@@ -46,7 +46,7 @@ python3 -m pip install --user -r requirements.txt   # numpy pandas scipy matplot
 | `scripts/` | environment check, build, run scripts, cluster SLURM job, perftest loopback, artifact fetch |
 | `cluster_jobs/` | exact jobs run on the course cluster: head-node run, official-artifact run, PBS probe, prepared two-node perftest |
 | `results/` | `raw/` (per-message CSVs, manifests, environment), `processed/`, `tables/`, `figures/`, `env/`, `logs/` |
-| `paper/` | paper summary, literature review & novelty classification, original-vs-proposed, gap analysis, reproduction notes, limitations, `references.bib`; **`paper/extended_paper/`: the 2-page extended research paper** (`extended_paper.pdf`, LaTeX source, BibTeX, figure) |
+| `paper/` | paper summary, literature review & novelty classification, original-vs-proposed, gap analysis, reproduction notes, limitations, `references.bib`; **`paper/extended_paper/`: the 2-page extended research paper** (`Adaptive_SDR_RDMA.pdf`, LaTeX source, BibTeX, figures) |
 | `docs/` | proposal, architecture, algorithm, implementation, installation, user guide, cluster setup (+ environment report template), API, experiment plan, contribution dossier, test report, results interpretation, reproducibility, troubleshooting, future work, diagrams |
 | `report/` | proposal and final report (Markdown sources + DOCX/PDF) |
 | `presentation/` | slides (PPTX/PDF) and speaker notes |
