@@ -16,12 +16,11 @@
 
 \title{Adaptive and Performance-Aware Software-Defined\\ Reliability for RDMA Communication}
 
-\author{\IEEEauthorblockN{Rohith Sai Manne\textsuperscript{$*$}}
+\author{\IEEEauthorblockN{Rohith Sai Manne}
 \IEEEauthorblockA{International Institute of Information Technology Bangalore, India\\
 Rohith.Sai@iiitb.ac.in}}
 
 \maketitle
-{\renewcommand{\thefootnote}{$*$}\footnotetext{Student Author, B.Tech.}}
 
 \begin{abstract}
 SDR-RDMA~\cite{khalilov2025sdr} moves RDMA reliability into software via a receive-buffer bitmap
@@ -148,9 +147,6 @@ correctly selects SR-NACK in all 162 configurations. A ring-Allreduce model over
 \section{Conclusion and Future Work}
 A burst- and CPU-aware controller on SDR-RDMA's bitmap picks near-optimal strategies without knowing the
 conditions; next come a two-node verbs prototype with WAN emulation, real loss traces and NIC/DPA offload.
-
-\section*{Acknowledgment}
-Used Claude Code AI agent.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
